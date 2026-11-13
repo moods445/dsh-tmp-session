@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sesiones en directorio temporal",
+    "description": "Añade un panel en la barra lateral izquierda y una acción en el menú Más que crean un directorio con marca de tiempo en ~/.dsh-tmp-session/ e inician una nueva sesión allí. El directorio se llama dsh-<YYYY-MM-DD-HH-mm-ss>."
+  }
+}

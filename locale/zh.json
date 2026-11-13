@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "临时目录会话",
+    "description": "在左侧栏和“更多”菜单中添加入口：在 ~/.dsh-tmp-session/ 下创建名为 dsh-<YYYY-MM-DD-HH-mm-ss> 的目录，并在其中开始一个新会话。"
+  }
+}

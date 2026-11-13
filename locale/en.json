@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Temporary directory sessions",
+    "description": "Adds a left-sidebar panel and a More menu action that create a timestamped directory under ~/.dsh-tmp-session/ and start a new session there. The directory is named dsh-<YYYY-MM-DD-HH-mm-ss>."
+  }
+}

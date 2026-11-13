@@ -1,0 +1,54 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+
+# ── Build and package artifacts ──────────────────────────────
+dist/
+lib/
+*.tsbuildinfo
+*.tgz
+
+# ── Logs and diagnostics ─────────────────────────────────────
+*.log
+web-*.log
+pnpm-debug.log
+.dsh-report/
+
+# ── Local DSH state ──────────────────────────────────────────
+.dsh/
+.storages/
+.sessions/
+
+# ── Environment and secrets ──────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Editor and OS ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.orig
+
+# ── Caches ───────────────────────────────────────────────────
+.cache/
+.npm-cache/
+.npm-cache-*/
+__pycache__/
+.pytest_cache/
+coverage/
+.coverage-times.json
+
+# ── Temporary work ───────────────────────────────────────────
+tmp/
+.worktrees/
+worktrees/
+
+# ── Local analysis and probe artifacts ───────────────────────
+.research/
+.audit-runtime/
+.pkgprobe*/
+probe-ws

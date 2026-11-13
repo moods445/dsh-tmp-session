@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sessões em diretório temporário",
+    "description": "Adiciona um painel na barra lateral esquerda e uma ação no menu Mais que criam um diretório com carimbo de data/hora em ~/.dsh-tmp-session/ e iniciam uma nova sessão nele. O diretório é chamado dsh-<YYYY-MM-DD-HH-mm-ss>."
+  }
+}

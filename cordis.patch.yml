@@ -1,0 +1,4 @@
+# Temporary-directory session bundle: inserts the client plugin row.
+- insert:
+    - id: tmp-session
+      name: '@local/dsh-tmp-session'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sitzungen in temporären Verzeichnissen",
+    "description": "Fügt ein Panel in der linken Seitenleiste und eine Aktion im Menü „Mehr“ hinzu, die ein zeitgestempeltes Verzeichnis unter ~/.dsh-tmp-session/ erstellen und dort eine neue Sitzung starten. Das Verzeichnis heißt dsh-<YYYY-MM-DD-HH-mm-ss>."
+  }
+}
