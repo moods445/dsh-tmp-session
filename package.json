@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-tmp-session",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
-  "description": "Add a left-sidebar entry and a More menu action that starts a new session in a timestamped temporary directory.",
+  "description": "Add a left-sidebar action that starts a new session in a timestamped temporary directory.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -12,6 +12,7 @@
   },
   "files": [
     "index.js",
+    "migrate.js",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
@@ -30,7 +31,10 @@
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-workspace",
-        "@deepseek-ai/dsh-api-workspace-controller"
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-context-menu"
       ]
     }
   }

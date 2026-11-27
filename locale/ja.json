@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "一時ディレクトリセッション",
-    "description": "左サイドバーと「その他」メニューのエントリを追加し、~/.dsh-tmp-session/ に dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成してそこで新しいセッションを開始します。"
+    "description": "左サイドバーにエントリを追加し、~/.dsh-tmp-session/ に dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成してそこで新しいセッションを開始します。セッションタイトルが生成されるとワークスペース表示名が追従し、/migrate-temp-dir で移動をプレビューできます。"
   }
 }

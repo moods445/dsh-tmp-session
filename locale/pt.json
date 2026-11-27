@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Sessões em diretório temporário",
-    "description": "Adiciona um painel na barra lateral esquerda e uma ação no menu Mais que criam um diretório com carimbo de data/hora em ~/.dsh-tmp-session/ e iniciam uma nova sessão nele. O diretório é chamado dsh-<YYYY-MM-DD-HH-mm-ss>."
+    "description": "Adiciona uma ação na barra lateral esquerda que cria um diretório com carimbo de data/hora em ~/.dsh-tmp-session/ e inicia uma nova sessão nele. O diretório é chamado dsh-<YYYY-MM-DD-HH-mm-ss>. O nome da área de trabalho passa a seguir o título da sessão; /migrate-temp-dir pré-visualiza a mudança."
   }
 }

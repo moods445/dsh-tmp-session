@@ -1,9 +1,10 @@
 /**
  * Client half of the temporary-directory session bundle.
  *
- * Registers one left-sidebar panel and one row in the panel list's More menu.
- * Both start a new Session in a fresh timestamped directory under
- * ~/.dsh-tmp-session/, named dsh-<YYYY-MM-DD-HH-mm-ss>.
+ * Registers one left-sidebar launcher row that starts a new Session in a fresh
+ * timestamped directory under ~/.dsh-tmp-session/, named
+ * dsh-<YYYY-MM-DD-HH-mm-ss>. The row keeps its panel-list place; clicking it
+ * runs the creation directly instead of opening a separate panel page.
  */
 window.__ModuleLoader__.load({
   id: '@local/dsh-tmp-session',
@@ -21,6 +22,9 @@ window.__ModuleLoader__.load({
         action: 'New session in temp directory',
         error: 'Failed to create the temporary session.',
         dismiss: 'Dismiss',
+        migrate: 'Preview moving this folder to the session title',
+        migrateBusy: 'Planning…',
+        autoRename: 'Auto rename',
       },
       zh: {
         panel: '临时目录的新会话',
@@ -28,6 +32,9 @@ window.__ModuleLoader__.load({
         action: '临时目录的新会话',
         error: '创建临时会话失败。',
         dismiss: '关闭',
+        migrate: '预览迁移到会话标题目录',
+        migrateBusy: '正在规划…',
+        autoRename: '自动重命名',
       },
       ja: {
         panel: '一時ディレクトリの新規セッション',
@@ -35,6 +42,9 @@ window.__ModuleLoader__.load({
         action: '一時ディレクトリの新規セッション',
         error: '一時セッションを作成できませんでした。',
         dismiss: '閉じる',
+        migrate: 'セッションタイトルへ移動するプレビュー',
+        migrateBusy: '計画중…',
+        autoRename: '自動リネーム',
       },
       es: {
         panel: 'Nueva sesión en directorio temporal',
@@ -42,6 +52,9 @@ window.__ModuleLoader__.load({
         action: 'Nueva sesión en directorio temporal',
         error: 'No se pudo crear la sesión temporal.',
         dismiss: 'Cerrar',
+        migrate: 'Previsualizar el traslado al título de la sesión',
+        migrateBusy: 'Planificando…',
+        autoRename: 'Renombrar automáticamente',
       },
       fr: {
         panel: 'Nouvelle session dans un répertoire temporaire',
@@ -49,6 +62,9 @@ window.__ModuleLoader__.load({
         action: 'Nouvelle session dans un répertoire temporaire',
         error: 'Échec de la création de la session temporaire.',
         dismiss: 'Fermer',
+        migrate: 'Aperçu du déplacement vers le titre de la session',
+        migrateBusy: 'Planification…',
+        autoRename: 'Renommer automatiquement',
       },
       de: {
         panel: 'Neue Sitzung im temporären Verzeichnis',
@@ -56,6 +72,9 @@ window.__ModuleLoader__.load({
         action: 'Neue Sitzung im temporären Verzeichnis',
         error: 'Die temporäre Sitzung konnte nicht erstellt werden.',
         dismiss: 'Schließen',
+        migrate: 'Vorschau des Verschiebens zum Sitzungstitel',
+        migrateBusy: 'Planung…',
+        autoRename: 'Automatisch umbenennen',
       },
       pt: {
         panel: 'Nova sessão em diretório temporário',
@@ -63,6 +82,9 @@ window.__ModuleLoader__.load({
         action: 'Nova sessão em diretório temporário',
         error: 'Falha ao criar a sessão temporária.',
         dismiss: 'Fechar',
+        migrate: 'Pré-visualizar a mudança para o título da sessão',
+        migrateBusy: 'Planejando…',
+        autoRename: 'Renomear automaticamente',
       },
       ru: {
         panel: 'Новая сессия во временном каталоге',
@@ -70,26 +92,13 @@ window.__ModuleLoader__.load({
         action: 'Новая сессия во временном каталоге',
         error: 'Не удалось создать временную сессию.',
         dismiss: 'Закрыть',
+        migrate: 'Предпросмотр перемещения в каталог по названию сессии',
+        migrateBusy: 'Планирование…',
+        autoRename: 'Автопереименование',
       },
     };
 
     const CSS = `
-.dsh-ts-page { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; color: var(--dsw-alias-label-primary); background: var(--dsw-alias-bg-base); font-size: 14px; line-height: 1.6; }
-.dsh-ts-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; --dsh-scrollbar-width: 9px; --dsh-scrollbar-thumb-border: 2px; }
-.dsh-ts-content { max-width: 960px; margin: 0 auto; padding: 0 clamp(24px, 4vw, 48px) 48px; }
-.dsh-ts-heading { padding-top: 28px; margin-bottom: 24px; }
-.dsh-ts-heading h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; }
-.dsh-ts-desc { margin: 8px 0 0; color: var(--dsw-alias-label-secondary); font-size: 14px; line-height: 22px; }
-.dsh-ts-primary { margin-top: 24px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 0 14px; border: none; border-radius: var(--dsw-radius-md); cursor: pointer; font-size: 14px; line-height: 22px; color: var(--dsw-alias-label-primary-foreground); background: var(--dsw-alias-button-primary-fill); }
-.dsh-ts-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover); }
-.dsh-ts-primary:disabled { cursor: not-allowed; opacity: 0.4; }
-.dsh-ts-error { margin-top: 16px; padding: 8px 12px; border-radius: var(--dsw-radius-md); color: var(--dsw-alias-state-error-primary); background: var(--dsw-alias-interactive-bg-hover-danger); }
-.dsh-ts-menu-wrap { position: relative; }
-.dsh-ts-menu-item { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 34px; padding: 6px 8px; border: none; border-radius: var(--dsw-radius-md); background: transparent; cursor: pointer; font-size: 13px; line-height: 20px; color: var(--dsw-alias-label-primary); text-align: left; }
-.dsh-ts-menu-item:hover { background: var(--dsw-alias-interactive-bg-hover); }
-.dsh-ts-menu-item:focus-visible { background: var(--dsw-alias-interactive-bg-hover); outline: none; }
-.dsh-ts-menu-icon { display: inline-flex; flex: none; width: 14px; height: 14px; align-items: center; justify-content: center; color: var(--dsw-alias-menu-icon); }
-.dsh-ts-menu-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dsh-ts-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: min(520px, calc(100vw - 32px)); padding: 10px 14px; border-radius: var(--dsw-radius-md); color: var(--dsw-alias-toast-label); background: var(--dsw-alias-toast-bg); box-shadow: var(--dsw-elevation-prominent); z-index: 1200; }
 .dsh-ts-toast-text { font-size: 13px; line-height: 20px; }
 .dsh-ts-toast-close { border: none; background: transparent; color: inherit; cursor: pointer; font-size: 16px; line-height: 1; padding: 0; }
@@ -128,50 +137,12 @@ window.__ModuleLoader__.load({
       return h('style', null, CSS);
     }
 
-    function ActionRow({ onDismiss, onNewTempSession, t }) {
-      return h('div', { className: 'dsh-ts-menu-wrap' },
-        h(Style),
-        h('button', {
-          type: 'button', role: 'menuitem', className: 'dsh-ts-menu-item',
-          onClick: () => { onDismiss(); onNewTempSession(); },
-        },
-          h('span', { className: 'dsh-ts-menu-icon', 'aria-hidden': true }, h(Icon, { size: 14 })),
-          h('span', { className: 'dsh-ts-menu-label' }, t('action'))
-        )
-      );
-    }
-
-    function Panel({ onNewTempSession, t }) {
-      const [busy, setBusy] = React.useState(false);
-      const [error, setError] = React.useState(null);
-      const onClick = async () => {
-        setBusy(true);
-        setError(null);
-        const result = await onNewTempSession();
-        setBusy(false);
-        if (!result.ok) setError(t('error'));
-      };
-      return h('div', { className: 'dsh-ts-page' },
-        h(Style),
-        h('div', { className: 'dsh-ts-scroll' },
-          h('div', { className: 'dsh-ts-content' },
-            h('div', { className: 'dsh-ts-heading' },
-              h('h1', null, t('panel')),
-              h('p', { className: 'dsh-ts-desc' }, t('description'))
-            ),
-            h('button', { type: 'button', className: 'dsh-ts-primary', disabled: busy, onClick }, t('action')),
-            error && h('div', { className: 'dsh-ts-error', role: 'alert' }, error)
-          )
-        )
-      );
-    }
-
     function Toast({ useToast, dismiss, t }) {
       const toast = useToast(current => current);
       return h(React.Fragment, null,
         h(Style),
         toast === null ? null : h('div', { className: 'dsh-ts-toast', role: 'status' },
-          h('span', { className: 'dsh-ts-toast-text' }, t('error')),
+          h('span', { className: 'dsh-ts-toast-text' }, toast.text ?? t('error')),
           h('button', { type: 'button', className: 'dsh-ts-toast-close', onClick: dismiss, 'aria-label': t('dismiss') }, '×')
         )
       );
@@ -195,13 +166,14 @@ window.__ModuleLoader__.load({
             },
           },
         },
-        report: () => { publish({ kind: 'failed', seq: ++seq }); },
+        report: () => { publish({ text: null, seq: ++seq }); },
+        show: (text) => { publish({ text: String(text ?? ''), seq: ++seq }); },
         dismiss: () => { publish(null); },
       };
     }
 
     return {
-      inject: ['slots', 'locale', 'uiWorkspace', 'workspaces'],
+      inject: ['slots', 'locale', 'uiWorkspace', 'workspaces', 'remote', 'remote.commands', 'contextMenus', 'sessions'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, STRINGS), 'tmp-session: dictionaries');
         const toast = createToastSource();
@@ -234,29 +206,109 @@ window.__ModuleLoader__.load({
           }
         }
 
+        let cachedHome
+        function isUnderTemporaryRoot(targetPath) {
+          if (typeof targetPath !== 'string') return false
+          if (cachedHome === undefined || cachedHome === null) return true;
+          const base = `${cachedHome}/.dsh-tmp-session`;
+          return targetPath === base || targetPath.startsWith(base + '/');
+        }
+        void Promise.resolve(ctx.uiWorkspace?.listDirectory?.())
+          .then(listing => {
+            cachedHome = String(listing?.home ?? '').replace(/\/+$/, '') || null;
+          })
+          .catch(() => { cachedHome = null });
+
+        function currentSessionId() {
+          const snapshot = ctx.sessions?.list?.getSnapshot?.();
+          if (snapshot === undefined) return undefined;
+          return Object.values(snapshot.byId)
+            .find(session => (session.retainedBy?.mainView ?? 0) > 0)?.id;
+        }
+
+        /** The target Workspace's own Session first, then the open view, then any row. */
+        function carrierCandidates(workspaceId) {
+          const ids = [];
+          const push = id => { if (typeof id === 'string' && id.length > 0 && !ids.includes(id)) ids.push(id); };
+          try {
+            const workspace = ctx.workspaces?.list?.getSnapshot?.()?.items
+              ?.find(item => item.workspaceId === workspaceId);
+            for (const id of workspace?.sessionIds ?? []) push(id);
+          } catch { /* optional */ }
+          push(currentSessionId());
+          try {
+            const snapshot = ctx.sessions?.list?.getSnapshot?.();
+            for (const id of Object.keys(snapshot?.byId ?? {})) push(id);
+          } catch { /* optional */ }
+          return ids;
+        }
+
+        async function requestMigration(sessionId, workspaceId, commit) {
+          const suffix = `${workspaceId !== undefined && workspaceId !== null ? ` ${workspaceId}` : ''}${commit ? ' commit' : ''}`;
+          const result = await ctx.remote.commands.execute(sessionId, `/migrate-temp-dir${suffix}`, []);
+          if (!result?.ok) throw new Error(result?.error?.message ?? 'command failed');
+          return result.value?.result?.text ?? '';
+        }
+
+        async function runMigration(sessionId, workspaceId, commit) {
+          toast.show('[调试] 正在执行自动重命名…');
+          const candidates = sessionId === undefined ? carrierCandidates(workspaceId) : [sessionId];
+          let lastError;
+          for (const carrier of candidates) {
+            try {
+              toast.show(await requestMigration(carrier, workspaceId, commit));
+              return;
+            } catch (cause) {
+              lastError = cause;
+            }
+          }
+          console.error('[tmp-session] migration failed:', lastError);
+          toast.show(t('error'));
+        }
+
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay', id: 'tmp-session-toast', locale: NS,
           inject: () => ({ hooks: { toast: toast.hooks.toast }, dismiss: toast.dismiss }),
         }, Toast));
 
-        ctx.slots.inject('main', () => ctx.slots.register({
-          name: 'main', key: PANEL_ID, locale: NS,
-          inject: () => ({ onNewTempSession: runCreate }),
-        }, Panel));
+        // The launcher keeps its panel-list place, but it is an action rather
+        // than a page: selecting this id starts the temporary session directly.
+        // Every other panel id keeps the host layout behavior unchanged.
+        ctx.effect(() => {
+          const layout = ctx.get('layout');
+          if (layout === undefined || typeof layout.selectPanel !== 'function') return undefined;
+          const selectPanel = layout.selectPanel.bind(layout);
+          layout.selectPanel = (panelId) => {
+            if (panelId !== PANEL_ID) { selectPanel(panelId); return; }
+            void runCreate().then((result) => { if (!result.ok) toast.report(); });
+          };
+          return () => { delete layout.selectPanel; };
+        }, 'tmp-session: direct launcher action');
+
+        ctx.effect(() => ctx.contextMenus.register({
+          id: 'tmpSession.autoRename', target: 'workspace', order: 500,
+          observe: () => [ctx.workspaces.list],
+          resolve: (target) => {
+            try {
+              const sessionId = currentSessionId();
+              if (sessionId === undefined) return [];
+              if (!isUnderTemporaryRoot(target.path)) return [];
+              return [{
+                id: 'autoRename',
+                label: t('autoRename'),
+                run: () => { void runMigration(undefined, target.workspaceId, true) },
+              }];
+            } catch (error) {
+              console.error('[tmp-session] workspace menu preparation failed:', error);
+              return [];
+            }
+          },
+        }), 'tmp-session: workspace auto rename menu action');
 
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist', id: PANEL_ID, order: 20, locale: NS,
           label: () => t('panel'),
         }, Icon));
-
-        ctx.slots.inject('sidebar.panellist.actions', () => ctx.slots.register({
-          name: 'sidebar.panellist.actions', id: 'tmp-session-new', order: 100, locale: NS,
-          inject: () => ({
-            onNewTempSession: () => {
-              runCreate().then((result) => { if (!result.ok) toast.report(); });
-            },
-          }),
-        }, ActionRow));
       },
     };
   },
