@@ -3,12 +3,44 @@ import { realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
 
+import z from '@deepseek-ai/schemastery'
+import { isVolatile } from '@deepseek-ai/cosmokit'
+
 import { registerMigrationCommand } from './migrate.js'
 
 export const inject = ['sessionTitle', 'workspaceRegistry', 'commands', 'sessions', 'sessionPersistence', 'agents']
 
-/** Root that owns every temporary-directory Workspace this bundle created. */
-const BASE_DIRECTORY = path.join(homedir(), '.dsh-tmp-session')
+/** Root used while the user has not configured another one. */
+export const DEFAULT_DIRECTORY = path.join(homedir(), '.dsh-tmp-session')
+
+/**
+ * User settings of this bundle. `baseDir` is volatile so the configuration
+ * page edits it in place; an empty value keeps the default directory.
+ */
+export const Config = z.object({
+  baseDir: z.string()
+    .description('临时会话的根目录；留空使用 ~/.dsh-tmp-session。支持 ~ 与绝对路径。')
+    .default('')
+    .volatile(),
+})
+
+/** Current plain value behind a possibly volatile config field. */
+function plain(value) {
+  return isVolatile(value) ? value.get() : value
+}
+
+/** Expand `~` and resolve one configured directory into an absolute path. */
+export function resolveBaseDirectory(rawValue) {
+  const text = String(plain(rawValue) ?? '').trim()
+  if (text.length === 0) return DEFAULT_DIRECTORY
+  const home = homedir()
+  let expanded = text
+  if (text === '~') expanded = home
+  else if (text.startsWith('~/')) expanded = path.join(home, text.slice(2))
+  else if (!path.isAbsolute(text)) expanded = path.join(home, text)
+  const resolved = path.resolve(expanded)
+  return resolved === path.sep ? resolved : resolved.replace(/[\\/]+$/u, '')
+}
 
 /** Display titles stay short so sidebar rows do not truncate the layout. */
 const MAX_TITLE_LENGTH = 80
@@ -43,17 +75,21 @@ function isTemporaryPath(canonical, base) {
     && (canonical === base || canonical.startsWith(base + path.sep))
 }
 
-export function apply(ctx) {
+export function apply(ctx, config = {}) {
   let cachedBase
+  let cachedKey
   /** Workspaces this process already handled, so one title never renames twice. */
   const handled = new Set()
 
+  /** Canonical root of the configured directory, re-resolved when the setting changes. */
   async function baseDirectory() {
-    if (cachedBase === undefined) {
+    const configured = resolveBaseDirectory(config?.baseDir)
+    if (cachedKey !== configured) {
+      cachedKey = configured
       try {
-        cachedBase = await realpath(BASE_DIRECTORY)
+        cachedBase = await realpath(configured)
       } catch {
-        cachedBase = null
+        cachedBase = configured
       }
     }
     return cachedBase
@@ -118,5 +154,5 @@ export function apply(ctx) {
     void renameToSessionTitle(session, event.data?.title)
   }), 'tmp-session: automatic display title')
 
-  registerMigrationCommand(ctx)
+  registerMigrationCommand(ctx, { baseDirectory })
 }

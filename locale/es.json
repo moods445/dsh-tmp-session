@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Sesiones en directorio temporal",
-    "description": "Añade una acción en la barra lateral izquierda que crea un directorio con marca de tiempo en ~/.dsh-tmp-session/ e inicia una nueva sesión allí. El directorio se llama dsh-<YYYY-MM-DD-HH-mm-ss>. El nombre del área de trabajo sigue luego el título de la sesión; /migrate-temp-dir previsualiza el traslado."
+    "description": "Añade una acción en la barra lateral izquierda que crea un directorio con marca de tiempo en la raíz temporal configurable (predeterminada ~/.dsh-tmp-session/) e inicia una nueva sesión allí. El directorio se llama dsh-<YYYY-MM-DD-HH-mm-ss>. El nombre del área de trabajo sigue luego el título de la sesión; /migrate-temp-dir previsualiza el traslado."
   }
 }

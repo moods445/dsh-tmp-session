@@ -2,9 +2,14 @@
  * Client half of the temporary-directory session bundle.
  *
  * Registers one left-sidebar launcher row that starts a new Session in a fresh
- * timestamped directory under ~/.dsh-tmp-session/, named
- * dsh-<YYYY-MM-DD-HH-mm-ss>. The row keeps its panel-list place; clicking it
- * runs the creation directly instead of opening a separate panel page.
+ * timestamped directory under the configured temporary root (default
+ * ~/.dsh-tmp-session/), named dsh-<YYYY-MM-DD-HH-mm-ss>. The row keeps its
+ * panel-list place; clicking it runs the creation directly instead of opening a
+ * separate panel page.
+ *
+ * The root itself is a plugin setting: the auto-generated configuration form
+ * carries the text field, and the "Choose directory" section below writes a
+ * picked directory back into the same setting.
  */
 window.__ModuleLoader__.load({
   id: '@local/dsh-tmp-session',
@@ -14,87 +19,178 @@ window.__ModuleLoader__.load({
 
     const NS = 'tmpSession';
     const PANEL_ID = 'tmpSession';
+    /** Settings namespace of this bundle: the patch row id in cordis.patch.yml. */
+    const CONFIG_NAMESPACE = 'tmp-session';
+    const DEFAULT_FOLDER = '.dsh-tmp-session';
 
     const STRINGS = {
       en: {
         panel: 'New session in temp directory',
-        description: 'Creates a directory named dsh-<YYYY-MM-DD-HH-mm-ss> under ~/.dsh-tmp-session/ and starts a new session there.',
+        description: 'Creates a timestamped directory (dsh-<YYYY-MM-DD-HH-mm-ss>) under the temporary root and starts a new session there.',
         action: 'New session in temp directory',
         error: 'Failed to create the temporary session.',
         dismiss: 'Dismiss',
         migrate: 'Preview moving this folder to the session title',
         migrateBusy: 'Planning…',
         autoRename: 'Auto rename',
+        settingsTitle: 'Temporary directory',
+        settingsHint: 'Sessions start in a timestamped folder under this root. Leave the field empty to use the default ~/.dsh-tmp-session.',
+        currentPath: 'Current root',
+        defaultPath: 'Default (~/.dsh-tmp-session)',
+        choose: 'Choose directory…',
+        chooseBusy: 'Choosing…',
+        reset: 'Use default',
+        saved: 'Temporary directory updated.',
+        saveFailed: 'Could not save the directory.',
+        unavailable: 'The configuration form is not available here.',
+        readOnly: 'This configuration is read-only.',
       },
       zh: {
         panel: '临时目录的新会话',
-        description: '在 ~/.dsh-tmp-session/ 下创建名为 dsh-<YYYY-MM-DD-HH-mm-ss> 的目录，并在其中开始一个新会话。',
+        description: '在临时根目录下创建名为 dsh-<YYYY-MM-DD-HH-mm-ss> 的目录，并在其中开始一个新会话。',
         action: '临时目录的新会话',
         error: '创建临时会话失败。',
         dismiss: '关闭',
         migrate: '预览迁移到会话标题目录',
         migrateBusy: '正在规划…',
         autoRename: '自动重命名',
+        settingsTitle: '临时目录',
+        settingsHint: '会话在该根目录下的时间戳文件夹中开始。留空则使用默认的 ~/.dsh-tmp-session。',
+        currentPath: '当前根目录',
+        defaultPath: '默认（~/.dsh-tmp-session）',
+        choose: '选择目录…',
+        chooseBusy: '正在选择…',
+        reset: '恢复默认',
+        saved: '临时目录已更新。',
+        saveFailed: '无法保存目录。',
+        unavailable: '此处不可用配置表单。',
+        readOnly: '该配置为只读。',
       },
       ja: {
         panel: '一時ディレクトリの新規セッション',
-        description: '~/.dsh-tmp-session/ に dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成し、そこで新しいセッションを開始します。',
+        description: '一時ルートの下に dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成し、そこで新しいセッションを開始します。',
         action: '一時ディレクトリの新規セッション',
         error: '一時セッションを作成できませんでした。',
         dismiss: '閉じる',
         migrate: 'セッションタイトルへ移動するプレビュー',
-        migrateBusy: '計画중…',
+        migrateBusy: '計画中…',
         autoRename: '自動リネーム',
+        settingsTitle: '一時ディレクトリ',
+        settingsHint: 'セッションはこのルート直下のタイムスタンプフォルダーで開始します。空欄なら既定の ~/.dsh-tmp-session を使用します。',
+        currentPath: '現在のルート',
+        defaultPath: '既定（~/.dsh-tmp-session）',
+        choose: 'ディレクトリを選択…',
+        chooseBusy: '選択中…',
+        reset: '既定に戻す',
+        saved: '一時ディレクトリを更新しました。',
+        saveFailed: 'ディレクトリを保存できませんでした。',
+        unavailable: 'ここでは設定フォームを利用できません。',
+        readOnly: 'この設定は読み取り専用です。',
       },
       es: {
         panel: 'Nueva sesión en directorio temporal',
-        description: 'Crea un directorio llamado dsh-<YYYY-MM-DD-HH-mm-ss> en ~/.dsh-tmp-session/ e inicia una nueva sesión allí.',
+        description: 'Crea un directorio con marca de tiempo (dsh-<YYYY-MM-DD-HH-mm-ss>) bajo la raíz temporal e inicia una nueva sesión allí.',
         action: 'Nueva sesión en directorio temporal',
         error: 'No se pudo crear la sesión temporal.',
         dismiss: 'Cerrar',
         migrate: 'Previsualizar el traslado al título de la sesión',
         migrateBusy: 'Planificando…',
         autoRename: 'Renombrar automáticamente',
+        settingsTitle: 'Directorio temporal',
+        settingsHint: 'Las sesiones empiezan en una carpeta con marca de tiempo bajo esta raíz. Déjalo vacío para usar ~/.dsh-tmp-session.',
+        currentPath: 'Raíz actual',
+        defaultPath: 'Predeterminada (~/.dsh-tmp-session)',
+        choose: 'Elegir directorio…',
+        chooseBusy: 'Eligiendo…',
+        reset: 'Usar predeterminada',
+        saved: 'Directorio temporal actualizado.',
+        saveFailed: 'No se pudo guardar el directorio.',
+        unavailable: 'El formulario de configuración no está disponible aquí.',
+        readOnly: 'Esta configuración es de solo lectura.',
       },
       fr: {
         panel: 'Nouvelle session dans un répertoire temporaire',
-        description: 'Crée un répertoire nommé dsh-<YYYY-MM-DD-HH-mm-ss> sous ~/.dsh-tmp-session/ et y démarre une nouvelle session.',
+        description: 'Crée un répertoire horodaté (dsh-<YYYY-MM-DD-HH-mm-ss>) sous la racine temporaire et y démarre une nouvelle session.',
         action: 'Nouvelle session dans un répertoire temporaire',
         error: 'Échec de la création de la session temporaire.',
         dismiss: 'Fermer',
         migrate: 'Aperçu du déplacement vers le titre de la session',
         migrateBusy: 'Planification…',
         autoRename: 'Renommer automatiquement',
+        settingsTitle: 'Répertoire temporaire',
+        settingsHint: 'Les sessions démarrent dans un dossier horodaté sous cette racine. Laissez vide pour utiliser ~/.dsh-tmp-session.',
+        currentPath: 'Racine actuelle',
+        defaultPath: 'Par défaut (~/.dsh-tmp-session)',
+        choose: 'Choisir un répertoire…',
+        chooseBusy: 'Sélection…',
+        reset: 'Utiliser la valeur par défaut',
+        saved: 'Répertoire temporaire mis à jour.',
+        saveFailed: "Impossible d'enregistrer le répertoire.",
+        unavailable: 'Le formulaire de configuration est indisponible ici.',
+        readOnly: 'Cette configuration est en lecture seule.',
       },
       de: {
         panel: 'Neue Sitzung im temporären Verzeichnis',
-        description: 'Erstellt ein Verzeichnis namens dsh-<YYYY-MM-DD-HH-mm-ss> unter ~/.dsh-tmp-session/ und startet dort eine neue Sitzung.',
+        description: 'Erstellt ein zeitgestempeltes Verzeichnis (dsh-<YYYY-MM-DD-HH-mm-ss>) unter dem temporären Stammverzeichnis und startet dort eine neue Sitzung.',
         action: 'Neue Sitzung im temporären Verzeichnis',
         error: 'Die temporäre Sitzung konnte nicht erstellt werden.',
         dismiss: 'Schließen',
         migrate: 'Vorschau des Verschiebens zum Sitzungstitel',
         migrateBusy: 'Planung…',
         autoRename: 'Automatisch umbenennen',
+        settingsTitle: 'Temporäres Verzeichnis',
+        settingsHint: 'Sitzungen starten in einem zeitgestempelten Ordner unter diesem Stammverzeichnis. Leer lassen für ~/.dsh-tmp-session.',
+        currentPath: 'Aktuelles Stammverzeichnis',
+        defaultPath: 'Standard (~/.dsh-tmp-session)',
+        choose: 'Verzeichnis wählen…',
+        chooseBusy: 'Auswahl…',
+        reset: 'Standard verwenden',
+        saved: 'Temporäres Verzeichnis aktualisiert.',
+        saveFailed: 'Das Verzeichnis konnte nicht gespeichert werden.',
+        unavailable: 'Das Konfigurationsformular ist hier nicht verfügbar.',
+        readOnly: 'Diese Konfiguration ist schreibgeschützt.',
       },
       pt: {
         panel: 'Nova sessão em diretório temporário',
-        description: 'Cria um diretório chamado dsh-<YYYY-MM-DD-HH-mm-ss> em ~/.dsh-tmp-session/ e inicia uma nova sessão nele.',
+        description: 'Cria um diretório com carimbo de data (dsh-<YYYY-MM-DD-HH-mm-ss>) sob a raiz temporária e inicia uma nova sessão nele.',
         action: 'Nova sessão em diretório temporário',
         error: 'Falha ao criar a sessão temporária.',
         dismiss: 'Fechar',
         migrate: 'Pré-visualizar a mudança para o título da sessão',
-        migrateBusy: 'Planejando…',
+        migrateBusy: 'A planear…',
         autoRename: 'Renomear automaticamente',
+        settingsTitle: 'Diretório temporário',
+        settingsHint: 'As sessões começam numa pasta com carimbo de data sob esta raiz. Deixe vazio para usar ~/.dsh-tmp-session.',
+        currentPath: 'Raiz atual',
+        defaultPath: 'Padrão (~/.dsh-tmp-session)',
+        choose: 'Escolher diretório…',
+        chooseBusy: 'A escolher…',
+        reset: 'Usar padrão',
+        saved: 'Diretório temporário atualizado.',
+        saveFailed: 'Não foi possível guardar o diretório.',
+        unavailable: 'O formulário de configuração não está disponível aqui.',
+        readOnly: 'Esta configuração é só de leitura.',
       },
       ru: {
         panel: 'Новая сессия во временном каталоге',
-        description: 'Создаёт каталог с именем dsh-<YYYY-MM-DD-HH-mm-ss> в ~/.dsh-tmp-session/ и запускает там новую сессию.',
+        description: 'Создаёт каталог с меткой времени (dsh-<YYYY-MM-DD-HH-mm-ss>) во временном корне и открывает там новую сессию.',
         action: 'Новая сессия во временном каталоге',
         error: 'Не удалось создать временную сессию.',
         dismiss: 'Закрыть',
-        migrate: 'Предпросмотр перемещения в каталог по названию сессии',
+        migrate: 'Предпросмотр перемещения к заголовку сессии',
         migrateBusy: 'Планирование…',
         autoRename: 'Автопереименование',
+        settingsTitle: 'Временный каталог',
+        settingsHint: 'Сессии начинаются в папке с меткой времени внутри этого корня. Оставьте пустым для ~/.dsh-tmp-session.',
+        currentPath: 'Текущий корень',
+        defaultPath: 'По умолчанию (~/.dsh-tmp-session)',
+        choose: 'Выбрать каталог…',
+        chooseBusy: 'Выбор…',
+        reset: 'Вернуть по умолчанию',
+        saved: 'Временный каталог обновлён.',
+        saveFailed: 'Не удалось сохранить каталог.',
+        unavailable: 'Форма настроек здесь недоступна.',
+        readOnly: 'Эта настройка доступна только для чтения.',
       },
     };
 
@@ -102,6 +198,12 @@ window.__ModuleLoader__.load({
 .dsh-ts-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: min(520px, calc(100vw - 32px)); padding: 10px 14px; border-radius: var(--dsw-radius-md); color: var(--dsw-alias-toast-label); background: var(--dsw-alias-toast-bg); box-shadow: var(--dsw-elevation-prominent); z-index: 1200; }
 .dsh-ts-toast-text { font-size: 13px; line-height: 20px; }
 .dsh-ts-toast-close { border: none; background: transparent; color: inherit; cursor: pointer; font-size: 16px; line-height: 1; padding: 0; }
+.dsh-ts-config { display: flex; flex-direction: column; gap: 8px; }
+.dsh-ts-config-path { font-size: 12px; line-height: 18px; opacity: 0.8; word-break: break-all; }
+.dsh-ts-config-note { font-size: 12px; line-height: 18px; opacity: 0.7; }
+.dsh-ts-config-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dsh-ts-config-button { font: inherit; font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: var(--dsw-radius-sm, 6px); border: 1px solid var(--dsw-alias-border-secondary, rgba(128, 128, 128, 0.4)); background: transparent; color: inherit; cursor: pointer; }
+.dsh-ts-config-button:disabled { opacity: 0.5; cursor: default; }
 `;
 
     function pad2(value) {
@@ -120,6 +222,32 @@ window.__ModuleLoader__.load({
     function isDirectoryExists(error) {
       const code = error && error.rpcError ? error.rpcError.code : error ? error.code : undefined;
       return code === 'directory-picker/exists';
+    }
+
+    function trimSlash(value) {
+      return String(value ?? '').replace(/\/+$/, '');
+    }
+
+    function joinPath(parent, child) {
+      const left = trimSlash(parent);
+      const right = String(child ?? '').replace(/^\/+/, '');
+      if (left === '') return '/' + right;
+      return left + '/' + right;
+    }
+
+    /** Collapse duplicate slashes and drop the trailing one, keeping the root. */
+    function normalizePath(value) {
+      const collapsed = String(value ?? '').replace(/\/{2,}/gu, '/');
+      if (collapsed === '') return '';
+      const trimmed = collapsed.length > 1 ? collapsed.replace(/\/+$/u, '') : collapsed;
+      return trimmed === '' ? '/' : trimmed;
+    }
+
+    /** Expand `~` against the known home directory; unknown home keeps the raw text. */
+    function expandHome(text, home) {
+      if (text === '~') return home === null ? null : home;
+      if (text.startsWith('~/')) return home === null ? null : joinPath(home, text.slice(2));
+      return text;
     }
 
     function Icon({ size }) {
@@ -179,23 +307,122 @@ window.__ModuleLoader__.load({
         const toast = createToastSource();
         const t = ctx.locale.bind(NS);
 
-        async function runCreate() {
+        /* ---------------------------------------------------------------- *
+         * Configured temporary root.
+         * ---------------------------------------------------------------- */
+
+        /** The settings controller for this bundle, or undefined when unavailable. */
+        function configForm() {
+          try {
+            const forms = ctx.get('configForms');
+            if (forms === undefined || forms === null || typeof forms.get !== 'function') return undefined;
+            return forms.get(CONFIG_NAMESPACE);
+          } catch (error) {
+            console.error('[tmp-session] configuration form unavailable:', error);
+            return undefined;
+          }
+        }
+
+        /** Raw configured text ('' means "use the default directory"). */
+        function configuredText() {
+          const form = configForm();
+          if (form === undefined) return '';
+          try {
+            const value = form.getSnapshot()?.value;
+            return typeof value?.baseDir === 'string' ? value.baseDir : '';
+          } catch (error) {
+            console.error('[tmp-session] could not read the configured directory:', error);
+            return '';
+          }
+        }
+
+        let cachedHome;
+        async function homeDirectory() {
+          if (cachedHome !== undefined) return cachedHome;
           try {
             const listing = await ctx.uiWorkspace.listDirectory();
-            const home = String(listing.home).replace(/\/+$/, '') || '/';
-            const base = home + '/.dsh-tmp-session';
+            cachedHome = trimSlash(String(listing?.home ?? '')) || '/';
+          } catch {
+            cachedHome = null;
+          }
+          return cachedHome;
+        }
+
+        /** Resolve the configured text into the absolute directory sessions use. */
+        async function resolvedDirectory() {
+          const raw = configuredText().trim();
+          if (raw === '') {
+            const home = await homeDirectory();
+            return { raw, base: home === null ? null : normalizePath(joinPath(home, DEFAULT_FOLDER)) };
+          }
+          const home = await homeDirectory();
+          const expanded = expandHome(raw, home);
+          if (expanded === null) return { raw, base: null };
+          const absolute = expanded.startsWith('/') ? expanded : joinPath('/', expanded);
+          return { raw, base: normalizePath(absolute) };
+        }
+
+        /** Last resolved root, kept current for the synchronous context-menu filter. */
+        let currentBase = null;
+        let baseKnown = false;
+        async function refreshBase() {
+          const { base } = await resolvedDirectory();
+          currentBase = base;
+          baseKnown = true;
+        }
+        void refreshBase();
+
+        ctx.inject(['configForms'], (child) => {
+          child.effect(() => {
+            let form;
             try {
-              await ctx.uiWorkspace.createDirectory(home, '.dsh-tmp-session');
+              form = child.configForms.get(CONFIG_NAMESPACE);
+            } catch (error) {
+              console.error('[tmp-session] configuration form unavailable:', error);
+              return undefined;
+            }
+            if (form === undefined || typeof form.subscribe !== 'function') return undefined;
+            void refreshBase();
+            return form.subscribe(() => { void refreshBase(); });
+          }, 'tmp-session: configured directory subscription');
+        });
+
+        /** Create every missing segment of `base` so the timestamp folder can live there. */
+        async function ensureBaseDirectory(base) {
+          if (typeof base !== 'string' || base.length === 0) return base;
+          try {
+            await ctx.uiWorkspace.listDirectory(base);
+            return base;
+          } catch { /* missing, create below */ }
+          const home = await homeDirectory();
+          const underHome = home !== null && home !== '/' && (base === home || base.startsWith(home + '/'));
+          let current = underHome ? home : '/';
+          const relative = underHome
+            ? base.slice(home.length).replace(/^\/+/u, '')
+            : base.replace(/^\/+/u, '');
+          for (const segment of relative.split('/').filter(Boolean)) {
+            try {
+              await ctx.uiWorkspace.createDirectory(current, segment);
             } catch (error) {
               if (!isDirectoryExists(error)) throw error;
             }
+            current = current === '/' ? '/' + segment : current + '/' + segment;
+          }
+          return current;
+        }
+
+        async function runCreate() {
+          try {
+            const { base } = await resolvedDirectory();
+            if (base === null) throw new Error('temporary directory is unknown');
+            const root = await ensureBaseDirectory(base);
             const name = timestampName(new Date());
             let path;
             try {
-              path = await ctx.uiWorkspace.createDirectory(base, name);
+              path = await ctx.uiWorkspace.createDirectory(root, name);
             } catch (error) {
               if (!isDirectoryExists(error)) throw error;
-              path = base + '/' + name;
+              path = joinPath(root, name);
             }
             const workspace = await ctx.workspaces.create({ path });
             ctx.uiWorkspace.startSession(workspace.workspaceId);
@@ -206,18 +433,13 @@ window.__ModuleLoader__.load({
           }
         }
 
-        let cachedHome
         function isUnderTemporaryRoot(targetPath) {
-          if (typeof targetPath !== 'string') return false
-          if (cachedHome === undefined || cachedHome === null) return true;
-          const base = `${cachedHome}/.dsh-tmp-session`;
-          return targetPath === base || targetPath.startsWith(base + '/');
+          if (typeof targetPath !== 'string') return false;
+          if (!baseKnown || currentBase === null) return true;
+          const base = trimSlash(currentBase);
+          const candidate = trimSlash(targetPath);
+          return candidate === base || candidate.startsWith(base + '/');
         }
-        void Promise.resolve(ctx.uiWorkspace?.listDirectory?.())
-          .then(listing => {
-            cachedHome = String(listing?.home ?? '').replace(/\/+$/, '') || null;
-          })
-          .catch(() => { cachedHome = null });
 
         function currentSessionId() {
           const snapshot = ctx.sessions?.list?.getSnapshot?.();
@@ -270,6 +492,106 @@ window.__ModuleLoader__.load({
           name: 'shell.overlay', id: 'tmp-session-toast', locale: NS,
           inject: () => ({ hooks: { toast: toast.hooks.toast }, dismiss: toast.dismiss }),
         }, Toast));
+
+        /* ---------------------------------------------------------------- *
+         * Configuration section with the directory picker.
+         * ---------------------------------------------------------------- */
+
+        function isOurSubject(subject) {
+          const name = subject?.pkg?.name;
+          if (typeof name === 'string') return name === '@local/dsh-tmp-session';
+          return false;
+        }
+
+        function SettingsSection({ subject, t: translate }) {
+          const tr = typeof translate === 'function' ? translate : (key => key);
+          const form = React.useMemo(() => configForm(), []);
+          const snapshot = React.useSyncExternalStore(
+            React.useCallback(listener => {
+              if (form === undefined) return () => {};
+              return form.subscribe(listener);
+            }, [form]),
+            React.useCallback(() => (form === undefined ? undefined : form.getSnapshot()), [form]),
+            () => undefined,
+          );
+          const [busy, setBusy] = React.useState(false);
+          const [message, setMessage] = React.useState(null);
+
+          if (!isOurSubject(subject)) return null;
+
+          const value = snapshot?.value ?? {};
+          const raw = typeof value.baseDir === 'string' ? value.baseDir.trim() : '';
+          const writable = snapshot === undefined ? undefined : snapshot.writable;
+          const unavailable = form === undefined || snapshot === undefined || snapshot.status === 'unavailable';
+          const readOnly = writable === false;
+
+          async function pick() {
+            setBusy(true);
+            setMessage(null);
+            try {
+              const picked = await ctx.uiWorkspace.pickDirectory();
+              if (picked === null || picked === undefined || picked === '') return;
+              const target = form ?? configForm();
+              if (target === undefined) { setMessage(tr('unavailable')); return; }
+              const saved = await target.set('baseDir', normalizePath(picked));
+              setMessage(saved ? tr('saved') : tr('saveFailed'));
+              if (saved) void refreshBase();
+            } catch (error) {
+              console.error('[tmp-session] directory pick failed:', error);
+              setMessage(tr('saveFailed'));
+            } finally {
+              setBusy(false);
+            }
+          }
+
+          async function reset() {
+            setBusy(true);
+            setMessage(null);
+            try {
+              const target = form ?? configForm();
+              if (target === undefined) { setMessage(tr('unavailable')); return; }
+              const saved = await target.unset('baseDir');
+              if (!saved) {
+                // No explicit default in the profile yet: an explicit empty clear is a no-op.
+                setMessage(tr('saveFailed'));
+                return;
+              }
+              setMessage(tr('saved'));
+              void refreshBase();
+            } catch (error) {
+              console.error('[tmp-session] directory reset failed:', error);
+              setMessage(tr('saveFailed'));
+            } finally {
+              setBusy(false);
+            }
+          }
+
+          return h('div', { className: 'dsh-ts-config' },
+            h(Style),
+            h('div', { className: 'dsh-ts-config-path' },
+              `${tr('currentPath')}: ${raw === '' ? tr('defaultPath') : raw}`),
+            h('div', { className: 'dsh-ts-config-row' },
+              h('button', {
+                type: 'button', className: 'dsh-ts-config-button',
+                disabled: busy || unavailable || readOnly,
+                onClick: () => { void pick(); },
+              }, busy ? tr('chooseBusy') : tr('choose')),
+              h('button', {
+                type: 'button', className: 'dsh-ts-config-button',
+                disabled: busy || unavailable || readOnly || raw === '',
+                onClick: () => { void reset(); },
+              }, tr('reset'))
+            ),
+            h('div', { className: 'dsh-ts-config-note' }, tr('settingsHint')),
+            unavailable ? h('div', { className: 'dsh-ts-config-note' }, tr('unavailable')) : null,
+            readOnly ? h('div', { className: 'dsh-ts-config-note' }, tr('readOnly')) : null,
+            message === null ? null : h('div', { className: 'dsh-ts-config-note' }, message)
+          );
+        }
+
+        ctx.slots.inject('plugins.detail.section', () => ctx.slots.register({
+          name: 'plugins.detail.section', id: 'tmp-session-directory', order: 60, locale: NS,
+        }, SettingsSection));
 
         // The launcher keeps its panel-list place, but it is an action rather
         // than a page: selecting this id starts the temporary session directly.

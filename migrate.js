@@ -26,8 +26,8 @@ import { homedir } from 'node:os'
 import path from 'node:path'
 import { zstdCompressSync, zstdDecompressSync } from 'node:zlib'
 
-/** Root that owns every temporary-directory Workspace this bundle created. */
-export const BASE_DIRECTORY = path.join(homedir(), '.dsh-tmp-session')
+/** Root used while the user has not configured another one. */
+export const DEFAULT_DIRECTORY = path.join(homedir(), '.dsh-tmp-session')
 
 const MAX_FOLDER_LENGTH = 100
 const MAX_FOLDER_BYTES = 120
@@ -296,12 +296,13 @@ async function topLevelMembers(ctx, canonical) {
  * (`workspaceId`, which also works when that Session is not open).
  * @returns human-readable report lines plus structured detail for execution.
  */
-export async function planMigration(ctx, sessionId, workspaceId = undefined) {
+export async function planMigration(ctx, sessionId, workspaceId = undefined, baseDir = DEFAULT_DIRECTORY) {
   const lines = []
   const detail = { sessionId, workspaceId }
   const fail = (reason, extra = {}) => ({ ok: false, reason, lines, ...extra })
 
-  const base = await realpath(BASE_DIRECTORY).catch(() => BASE_DIRECTORY)
+  const configured = typeof baseDir === 'string' && baseDir.length > 0 ? baseDir : DEFAULT_DIRECTORY
+  const base = await realpath(configured).catch(() => configured)
   let live
   let canonical
   let workspace
@@ -613,8 +614,11 @@ function debugLog(entry) {
   void appendFile('/tmp/tmp-session-command.log', `${new Date().toISOString()} ${JSON.stringify(entry)}\n`).catch(() => {})
 }
 
-/** Register the manual migration command; planning is always safe. */
-export function registerMigrationCommand(ctx) {
+/**
+ * Register the manual migration command; planning is always safe.
+ * @param options.baseDirectory Resolves the configured temporary root at call time.
+ */
+export function registerMigrationCommand(ctx, options = {}) {
   ctx.effect(() => ctx.commands.register({
     name: 'migrate-temp-dir',
     description: '把临时工作区迁移到以会话标题命名的文件夹（默认只预演，加 commit 真正执行）',
@@ -624,7 +628,8 @@ export function registerMigrationCommand(ctx) {
       const commit = wantsCommit(raw)
       const workspaceId = wantedWorkspace(raw)
       debugLog({ event: 'invoke', agent: invocation.agent.id, raw, commit, workspaceId })
-      const plan = await planMigration(ctx, invocation.agent.id, workspaceId)
+      const baseDir = await Promise.resolve(options.baseDirectory?.()).catch(() => undefined)
+      const plan = await planMigration(ctx, invocation.agent.id, workspaceId, baseDir)
       if (!plan.ok) {
         debugLog({ event: 'plan-failed', reason: plan.reason })
         return { kind: 'error', text: `无法迁移：${plan.reason}\n\n${plan.lines.join('\n')}` }
