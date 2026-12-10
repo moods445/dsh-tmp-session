@@ -34,11 +34,18 @@ The root is a plugin setting instead of a hardcoded path.
 - In the Web GUI, open **Plugins** and select the `@local/dsh-tmp-session`
   bundle row. Its detail page shows the auto-generated form field `baseDir`
   (free text) and a **Temporary directory** section with the current effective
-  root, a **Choose directory…** button (`uiWorkspace.pickDirectory()`, writing
-  the picked absolute path back into `baseDir` through the client settings
-  `ConfigForms` service, namespace `tmp-session`), a **Use default** button that
-  clears the field, a hint line, and messages when the config form is not
-  present or is read-only (`writable === false`).
+  root, an editable path field plus **Save**, a **Choose directory…** button, a
+  **Use default** button that clears the field, a hint line, and messages when
+  `baseDir` was saved, the path does not exist, the config form is not present,
+  or the form is read-only (`writable === false`).
+- **Choose directory…** uses `uiWorkspace.pickDirectory()` when the deployment
+  composes a native chooser. The Web client only composes the `browse`
+  capability, so a failed native pick is not an error: the section falls back to
+  an in-app browser built on `uiWorkspace.listDirectory()` — path crumbs,
+  subfolders (hidden ones included, since `~/.dsh-*` roots are hidden), parent /
+  home navigation, and **Use this directory**. All writes go through the client
+  settings `ConfigForms` service, namespace `tmp-session`; paths are expanded,
+  normalized, and validated with `listDirectory()` before being stored.
 - The Host code re-reads the setting on every use through the volatile ref, so a
   change applies immediately without restarting the plugin. `/migrate-temp-dir`
   receives its base from the same resolver, so it follows the same setting.

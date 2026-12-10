@@ -44,6 +44,19 @@ window.__ModuleLoader__.load({
         saveFailed: 'Could not save the directory.',
         unavailable: 'The configuration form is not available here.',
         readOnly: 'This configuration is read-only.',
+        pathLabel: 'Directory path',
+        pathPlaceholder: 'Empty = default (~/.dsh-tmp-session)',
+        save: 'Save',
+        saving: 'Saving…',
+        browseTitle: 'Choose a directory',
+        browseHome: 'Home',
+        browseUp: 'Parent folder',
+        browseUse: 'Use this directory',
+        cancel: 'Cancel',
+        browseLoading: 'Loading…',
+        browseEmpty: 'No subdirectories here.',
+        browseFailed: 'Cannot open this directory.',
+        invalidPath: 'That path does not exist or is not a directory.',
       },
       zh: {
         panel: '临时目录的新会话',
@@ -65,6 +78,19 @@ window.__ModuleLoader__.load({
         saveFailed: '无法保存目录。',
         unavailable: '此处不可用配置表单。',
         readOnly: '该配置为只读。',
+        pathLabel: '目录路径',
+        pathPlaceholder: '留空则使用默认值（~/.dsh-tmp-session）',
+        save: '保存',
+        saving: '保存中…',
+        browseTitle: '选择目录…',
+        browseHome: '主目录',
+        browseUp: '上级目录',
+        browseUse: '使用此目录',
+        cancel: '取消',
+        browseLoading: '加载中…',
+        browseEmpty: '此处没有子目录。',
+        browseFailed: '无法打开此目录。',
+        invalidPath: '该路径不存在或不是目录。',
       },
       ja: {
         panel: '一時ディレクトリの新規セッション',
@@ -86,6 +112,19 @@ window.__ModuleLoader__.load({
         saveFailed: 'ディレクトリを保存できませんでした。',
         unavailable: 'ここでは設定フォームを利用できません。',
         readOnly: 'この設定は読み取り専用です。',
+        pathLabel: 'ディレクトリのパス',
+        pathPlaceholder: '空欄の場合は既定値（~/.dsh-tmp-session）',
+        save: '保存',
+        saving: '保存中…',
+        browseTitle: 'ディレクトリを選択…',
+        browseHome: 'ホーム',
+        browseUp: '親フォルダー',
+        browseUse: 'このディレクトリを使用',
+        cancel: 'キャンセル',
+        browseLoading: '読み込み中…',
+        browseEmpty: 'ここにサブディレクトリはありません。',
+        browseFailed: 'このディレクトリを開けません。',
+        invalidPath: 'そのパスは存在しないか、ディレクトリではありません。',
       },
       es: {
         panel: 'Nueva sesión en directorio temporal',
@@ -107,6 +146,19 @@ window.__ModuleLoader__.load({
         saveFailed: 'No se pudo guardar el directorio.',
         unavailable: 'El formulario de configuración no está disponible aquí.',
         readOnly: 'Esta configuración es de solo lectura.',
+        pathLabel: 'Ruta del directorio',
+        pathPlaceholder: 'Vacío = predeterminado (~/.dsh-tmp-session)',
+        save: 'Guardar',
+        saving: 'Guardando…',
+        browseTitle: 'Elegir directorio…',
+        browseHome: 'Inicio',
+        browseUp: 'Carpeta superior',
+        browseUse: 'Usar este directorio',
+        cancel: 'Cancelar',
+        browseLoading: 'Cargando…',
+        browseEmpty: 'Aquí no hay subdirectorios.',
+        browseFailed: 'No se puede abrir este directorio.',
+        invalidPath: 'Esa ruta no existe o no es un directorio.',
       },
       fr: {
         panel: 'Nouvelle session dans un répertoire temporaire',
@@ -128,6 +180,19 @@ window.__ModuleLoader__.load({
         saveFailed: "Impossible d'enregistrer le répertoire.",
         unavailable: 'Le formulaire de configuration est indisponible ici.',
         readOnly: 'Cette configuration est en lecture seule.',
+        pathLabel: 'Chemin du répertoire',
+        pathPlaceholder: 'Vide = par défaut (~/.dsh-tmp-session)',
+        save: 'Enregistrer',
+        saving: 'Enregistrement…',
+        browseTitle: 'Choisir un répertoire…',
+        browseHome: 'Accueil',
+        browseUp: 'Dossier parent',
+        browseUse: 'Utiliser ce répertoire',
+        cancel: 'Annuler',
+        browseLoading: 'Chargement…',
+        browseEmpty: 'Aucun sous-répertoire ici.',
+        browseFailed: 'Impossible d’ouvrir ce répertoire.',
+        invalidPath: 'Ce chemin n’existe pas ou n’est pas un répertoire.',
       },
       de: {
         panel: 'Neue Sitzung im temporären Verzeichnis',
@@ -149,6 +214,19 @@ window.__ModuleLoader__.load({
         saveFailed: 'Das Verzeichnis konnte nicht gespeichert werden.',
         unavailable: 'Das Konfigurationsformular ist hier nicht verfügbar.',
         readOnly: 'Diese Konfiguration ist schreibgeschützt.',
+        pathLabel: 'Verzeichnispfad',
+        pathPlaceholder: 'Leer = Standard (~/.dsh-tmp-session)',
+        save: 'Speichern',
+        saving: 'Wird gespeichert…',
+        browseTitle: 'Verzeichnis wählen…',
+        browseHome: 'Home',
+        browseUp: 'Übergeordnetes Verzeichnis',
+        browseUse: 'Dieses Verzeichnis verwenden',
+        cancel: 'Abbrechen',
+        browseLoading: 'Wird geladen…',
+        browseEmpty: 'Keine Unterverzeichnisse vorhanden.',
+        browseFailed: 'Dieses Verzeichnis kann nicht geöffnet werden.',
+        invalidPath: 'Dieser Pfad existiert nicht oder ist kein Verzeichnis.',
       },
       pt: {
         panel: 'Nova sessão em diretório temporário',
@@ -170,6 +248,19 @@ window.__ModuleLoader__.load({
         saveFailed: 'Não foi possível guardar o diretório.',
         unavailable: 'O formulário de configuração não está disponível aqui.',
         readOnly: 'Esta configuração é só de leitura.',
+        pathLabel: 'Caminho do diretório',
+        pathPlaceholder: 'Vazio = padrão (~/.dsh-tmp-session)',
+        save: 'Salvar',
+        saving: 'Salvando…',
+        browseTitle: 'Escolher diretório…',
+        browseHome: 'Início',
+        browseUp: 'Pasta superior',
+        browseUse: 'Usar este diretório',
+        cancel: 'Cancelar',
+        browseLoading: 'Carregando…',
+        browseEmpty: 'Não há subdiretórios aqui.',
+        browseFailed: 'Não é possível abrir este diretório.',
+        invalidPath: 'Esse caminho não existe ou não é um diretório.',
       },
       ru: {
         panel: 'Новая сессия во временном каталоге',
@@ -191,6 +282,19 @@ window.__ModuleLoader__.load({
         saveFailed: 'Не удалось сохранить каталог.',
         unavailable: 'Форма настроек здесь недоступна.',
         readOnly: 'Эта настройка доступна только для чтения.',
+        pathLabel: 'Путь к каталогу',
+        pathPlaceholder: 'Пусто — по умолчанию (~/.dsh-tmp-session)',
+        save: 'Сохранить',
+        saving: 'Сохранение…',
+        browseTitle: 'Выбрать каталог…',
+        browseHome: 'Домашний каталог',
+        browseUp: 'Родительский каталог',
+        browseUse: 'Использовать этот каталог',
+        cancel: 'Отмена',
+        browseLoading: 'Загрузка…',
+        browseEmpty: 'Здесь нет подкаталогов.',
+        browseFailed: 'Не удалось открыть этот каталог.',
+        invalidPath: 'Этот путь не существует или не является каталогом.',
       },
     };
 
@@ -204,6 +308,16 @@ window.__ModuleLoader__.load({
 .dsh-ts-config-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dsh-ts-config-button { font: inherit; font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: var(--dsw-radius-sm, 6px); border: 1px solid var(--dsw-alias-border-secondary, rgba(128, 128, 128, 0.4)); background: transparent; color: inherit; cursor: pointer; }
 .dsh-ts-config-button:disabled { opacity: 0.5; cursor: default; }
+.dsh-ts-config-input { font: inherit; font-size: 13px; line-height: 20px; flex: 1 1 220px; min-width: 0; padding: 4px 8px; border-radius: var(--dsw-radius-sm, 6px); border: 1px solid var(--dsw-alias-border-secondary, rgba(128, 128, 128, 0.4)); background: transparent; color: inherit; }
+.dsh-ts-config-input::placeholder { color: var(--dsw-alias-label-dimmed, inherit); opacity: 0.7; }
+.dsh-ts-browse { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: var(--dsw-radius-sm, 6px); border: 1px solid var(--dsw-alias-border-secondary, rgba(128, 128, 128, 0.4)); }
+.dsh-ts-browse-head { display: flex; flex-direction: column; gap: 2px; }
+.dsh-ts-browse-title { font-size: 12px; line-height: 18px; font-weight: 500; }
+.dsh-ts-browse-path { font-size: 12px; line-height: 18px; opacity: 0.7; word-break: break-all; }
+.dsh-ts-browse-list { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow-y: auto; }
+.dsh-ts-browse-item { font: inherit; font-size: 13px; line-height: 20px; text-align: left; padding: 3px 8px; border: none; border-radius: var(--dsw-radius-sm, 6px); background: transparent; color: inherit; cursor: pointer; }
+.dsh-ts-browse-item:hover:not(:disabled) { background: var(--dsw-alias-fill-secondary, rgba(128, 128, 128, 0.12)); }
+.dsh-ts-browse-item:disabled { opacity: 0.5; cursor: default; }
 `;
 
     function pad2(value) {
@@ -516,6 +630,8 @@ window.__ModuleLoader__.load({
           );
           const [busy, setBusy] = React.useState(false);
           const [message, setMessage] = React.useState(null);
+          const [draft, setDraft] = React.useState(null);
+          const [browse, setBrowse] = React.useState(null);
 
           if (!isOurSubject(subject)) return null;
 
@@ -524,63 +640,188 @@ window.__ModuleLoader__.load({
           const writable = snapshot === undefined ? undefined : snapshot.writable;
           const unavailable = form === undefined || snapshot === undefined || snapshot.status === 'unavailable';
           const readOnly = writable === false;
+          const disabled = busy || unavailable || readOnly;
+          const editing = draft === null ? raw : draft;
 
-          async function pick() {
+          /** Persist `next` as the temporary root ('' restores the default). */
+          async function writeBase(next) {
+            const text = String(next ?? '').trim();
             setBusy(true);
+            setMessage(null);
+            try {
+              const target = form ?? configForm();
+              if (target === undefined) { setMessage(tr('unavailable')); return false; }
+              if (text === '') {
+                let cleared = false;
+                try { cleared = await target.unset('baseDir'); } catch { cleared = false; }
+                if (!cleared) {
+                  try { await target.set('baseDir', ''); } catch { /* already at the default */ }
+                }
+                setDraft(null);
+                setMessage(tr('saved'));
+                void refreshBase();
+                return true;
+              }
+              const home = await homeDirectory();
+              const expanded = expandHome(text, home);
+              if (expanded === null || !expanded.startsWith('/')) { setMessage(tr('invalidPath')); return false; }
+              const normalized = normalizePath(expanded);
+              try {
+                await ctx.uiWorkspace.listDirectory(normalized);
+              } catch {
+                setMessage(tr('invalidPath'));
+                return false;
+              }
+              const saved = await target.set('baseDir', normalized);
+              if (!saved) { setMessage(tr('saveFailed')); return false; }
+              setDraft(null);
+              setMessage(tr('saved'));
+              void refreshBase();
+              return true;
+            } catch (error) {
+              console.error('[tmp-session] could not save the temporary root:', error);
+              setMessage(tr('saveFailed'));
+              return false;
+            } finally {
+              setBusy(false);
+            }
+          }
+
+          /** List one level with the host's browse primitives (the Web client's capability). */
+          async function loadBrowse(path) {
+            setMessage(null);
+            setBrowse(current => ({
+              listing: current?.listing ?? null,
+              path: typeof path === 'string' ? path : current?.path ?? null,
+              loading: true,
+              error: null,
+            }));
+            try {
+              const listing = await ctx.uiWorkspace.listDirectory(typeof path === 'string' ? path : undefined);
+              const listed = typeof listing?.path === 'string' ? listing.path : null;
+              setBrowse({ listing, path: listed, loading: false, error: null });
+            } catch (error) {
+              console.warn('[tmp-session] directory listing failed:', error?.message ?? error);
+              setBrowse(current => ({
+                listing: null,
+                path: current?.path ?? null,
+                loading: false,
+                error: tr('browseFailed'),
+              }));
+            }
+          }
+
+          /**
+           * Open a picker: the Host-native chooser when the deployment composes
+           * one, else the in-app browser over the same listing primitives. A
+           * native picker that is missing (the Web client serves `browse`) is
+           * not a failure, so it falls through instead of reporting an error.
+           */
+          async function pick() {
+            if (browse !== null) { setBrowse(null); return; }
             setMessage(null);
             try {
               const picked = await ctx.uiWorkspace.pickDirectory();
               if (picked === null || picked === undefined || picked === '') return;
-              const target = form ?? configForm();
-              if (target === undefined) { setMessage(tr('unavailable')); return; }
-              const saved = await target.set('baseDir', normalizePath(picked));
-              setMessage(saved ? tr('saved') : tr('saveFailed'));
-              if (saved) void refreshBase();
+              await writeBase(picked);
             } catch (error) {
-              console.error('[tmp-session] directory pick failed:', error);
-              setMessage(tr('saveFailed'));
-            } finally {
-              setBusy(false);
+              console.warn('[tmp-session] native directory picker unavailable:', error?.message ?? error);
+              await loadBrowse(raw === '' ? undefined : raw);
             }
           }
 
           async function reset() {
-            setBusy(true);
-            setMessage(null);
-            try {
-              const target = form ?? configForm();
-              if (target === undefined) { setMessage(tr('unavailable')); return; }
-              const saved = await target.unset('baseDir');
-              if (!saved) {
-                // No explicit default in the profile yet: an explicit empty clear is a no-op.
-                setMessage(tr('saveFailed'));
-                return;
-              }
-              setMessage(tr('saved'));
-              void refreshBase();
-            } catch (error) {
-              console.error('[tmp-session] directory reset failed:', error);
-              setMessage(tr('saveFailed'));
-            } finally {
-              setBusy(false);
-            }
+            await writeBase('');
           }
+
+          const listing = browse?.listing;
+          const entries = Array.isArray(listing?.entries) ? listing.entries : [];
+          const crumbs = Array.isArray(listing?.crumbs) ? listing.crumbs : [];
+          const parentPath = crumbs.length >= 2 ? crumbs[crumbs.length - 2].path : null;
+          const browsePath = browse?.path ?? null;
 
           return h('div', { className: 'dsh-ts-config' },
             h(Style),
             h('div', { className: 'dsh-ts-config-path' },
               `${tr('currentPath')}: ${raw === '' ? tr('defaultPath') : raw}`),
             h('div', { className: 'dsh-ts-config-row' },
+              h('input', {
+                type: 'text',
+                className: 'dsh-ts-config-input',
+                value: editing,
+                placeholder: tr('pathPlaceholder'),
+                disabled,
+                spellCheck: false,
+                'aria-label': tr('pathLabel'),
+                onChange: event => setDraft(event.target.value),
+                onKeyDown: event => {
+                  if (event.key !== 'Enter') return;
+                  event.preventDefault();
+                  void writeBase(editing);
+                },
+              }),
               h('button', {
                 type: 'button', className: 'dsh-ts-config-button',
-                disabled: busy || unavailable || readOnly,
+                disabled: disabled || (draft !== null && draft === raw),
+                onClick: () => { void writeBase(editing); },
+              }, busy ? tr('saving') : tr('save'))
+            ),
+            h('div', { className: 'dsh-ts-config-row' },
+              h('button', {
+                type: 'button', className: 'dsh-ts-config-button',
+                disabled: disabled || (browse === null && busy),
                 onClick: () => { void pick(); },
-              }, busy ? tr('chooseBusy') : tr('choose')),
+              }, busy && browse === null ? tr('chooseBusy') : tr('choose')),
               h('button', {
                 type: 'button', className: 'dsh-ts-config-button',
-                disabled: busy || unavailable || readOnly || raw === '',
+                disabled: disabled || raw === '',
                 onClick: () => { void reset(); },
               }, tr('reset'))
+            ),
+            browse === null ? null : h('div', {
+              className: 'dsh-ts-browse', role: 'group', 'aria-label': tr('browseTitle'),
+            },
+              h('div', { className: 'dsh-ts-browse-head' },
+                h('span', { className: 'dsh-ts-browse-title' }, tr('browseTitle')),
+                h('span', { className: 'dsh-ts-browse-path' }, browsePath === null ? tr('browseHome') : browsePath)
+              ),
+              h('div', { className: 'dsh-ts-browse-list' },
+                browse.loading
+                  ? h('div', { className: 'dsh-ts-config-note' }, tr('browseLoading'))
+                  : browse.error !== null
+                    ? h('div', { className: 'dsh-ts-config-note' }, browse.error)
+                    : entries.length === 0
+                      ? h('div', { className: 'dsh-ts-config-note' }, tr('browseEmpty'))
+                      : entries.map(entry => h('button', {
+                          key: entry.path, type: 'button', className: 'dsh-ts-browse-item',
+                          title: entry.path, disabled,
+                          onClick: () => { void loadBrowse(entry.path); },
+                        }, entry.name))
+              ),
+              h('div', { className: 'dsh-ts-config-row' },
+                h('button', {
+                  type: 'button', className: 'dsh-ts-config-button',
+                  disabled: disabled || browse.loading || parentPath === null,
+                  onClick: () => { if (parentPath !== null) void loadBrowse(parentPath); },
+                }, tr('browseUp')),
+                h('button', {
+                  type: 'button', className: 'dsh-ts-config-button',
+                  disabled: disabled || browse.loading,
+                  onClick: () => { void loadBrowse(undefined); },
+                }, tr('browseHome')),
+                h('button', {
+                  type: 'button', className: 'dsh-ts-config-button',
+                  disabled: disabled || browse.loading || browsePath === null,
+                  onClick: () => {
+                    void writeBase(browsePath).then(saved => { if (saved) setBrowse(null); });
+                  },
+                }, tr('browseUse')),
+                h('button', {
+                  type: 'button', className: 'dsh-ts-config-button',
+                  disabled: busy,
+                  onClick: () => setBrowse(null),
+                }, tr('cancel'))
+              )
             ),
             h('div', { className: 'dsh-ts-config-note' }, tr('settingsHint')),
             unavailable ? h('div', { className: 'dsh-ts-config-note' }, tr('unavailable')) : null,
