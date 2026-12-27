@@ -1,6 +1,6 @@
 # Temporary directory sessions
 
-Adds a left-sidebar action that starts a new session in a fresh temporary
+Adds a left-sidebar action that starts a new session in a temporary
 directory, then keeps the workspace name meaningful as the conversation
 develops.
 
@@ -12,10 +12,16 @@ session there.
 
 Sessions live under the configured temporary root (default
 `~/.dsh-tmp-session/`). The first run creates that root when it does not exist,
-adding any missing parent segments one directory at a time. Every run creates a
-child directory named `dsh-<YYYY-MM-DD-HH-mm-ss>` (local time) and starts a new
-session whose workspace is that directory. Repeating the action inside the same
-second reuses the directory that already exists.
+adding any missing parent segments one directory at a time. Every run first
+scans the child directories of the root in listing (name) order and starts the
+new session directly in the first empty one. "Empty" means no entries at all —
+files included: the directory-picker listing reports child *directories* only,
+so the scan registers the temporary root as a workspace, lists each child
+through `workspaceFiles.list` (which reports files too), and removes that
+temporary registration again afterwards. When no child directory is empty, it
+falls back to creating a child directory named `dsh-<YYYY-MM-DD-HH-mm-ss>`
+(local time) and starting the session there. Repeating the action inside the
+same second reuses the directory that already exists.
 
 Once the model-generated session title exists, the temporary workspace's
 display name follows it once. A fallback title is only an excerpt of the first
@@ -99,6 +105,14 @@ it for every session in the profile. Host changes need a reload: restart
 
 ## Limitations
 
+- Detecting files relies on `remote.workspaceFiles`, which lists a directory
+  only inside a session's workspace; the scan therefore briefly registers the
+  configured temporary root as a workspace. A registration created by the scan
+  is deleted again (its blank session archived first) when the scan ends; a
+  pre-existing workspace at that path is left untouched. If the probe is
+  unavailable, the scan falls back to the directory-picker listing, where
+  "empty" again means "no child directories" and a directory holding only
+  files looks empty.
 - Temporary directories are not deleted automatically; remove them when they
   are no longer needed.
 - The move rewrites DSH's on-disk session artifact and relies on the current

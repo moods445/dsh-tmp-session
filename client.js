@@ -1,11 +1,12 @@
 /**
  * Client half of the temporary-directory session bundle.
  *
- * Registers one left-sidebar launcher row that starts a new Session in a fresh
- * timestamped directory under the configured temporary root (default
- * ~/.dsh-tmp-session/), named dsh-<YYYY-MM-DD-HH-mm-ss>. The row keeps its
- * panel-list place; clicking it runs the creation directly instead of opening a
- * separate panel page.
+ * Registers one left-sidebar launcher row that starts a new Session under the
+ * configured temporary root (default ~/.dsh-tmp-session/): the first empty
+ * child directory (in listing order) is reused directly when one exists;
+ * otherwise a fresh timestamped directory named dsh-<YYYY-MM-DD-HH-mm-ss> is
+ * created. The row keeps its panel-list place; clicking it runs the creation
+ * directly instead of opening a separate panel page.
  *
  * The root itself is a plugin setting: the auto-generated configuration form
  * carries the text field, and the "Choose directory" section below writes a
@@ -26,7 +27,7 @@ window.__ModuleLoader__.load({
     const STRINGS = {
       en: {
         panel: 'New session in temp directory',
-        description: 'Creates a timestamped directory (dsh-<YYYY-MM-DD-HH-mm-ss>) under the temporary root and starts a new session there.',
+        description: 'Reuses the first empty directory under the temporary root when one exists; otherwise creates a timestamped directory (dsh-<YYYY-MM-DD-HH-mm-ss>) and starts a new session there.',
         action: 'New session in temp directory',
         error: 'Failed to create the temporary session.',
         dismiss: 'Dismiss',
@@ -60,7 +61,7 @@ window.__ModuleLoader__.load({
       },
       zh: {
         panel: '临时目录的新会话',
-        description: '在临时根目录下创建名为 dsh-<YYYY-MM-DD-HH-mm-ss> 的目录，并在其中开始一个新会话。',
+        description: '优先复用临时根目录下的第一个空目录；没有空目录时，在其中创建名为 dsh-<YYYY-MM-DD-HH-mm-ss> 的目录，并在其中开始一个新会话。',
         action: '临时目录的新会话',
         error: '创建临时会话失败。',
         dismiss: '关闭',
@@ -94,7 +95,7 @@ window.__ModuleLoader__.load({
       },
       ja: {
         panel: '一時ディレクトリの新規セッション',
-        description: '一時ルートの下に dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成し、そこで新しいセッションを開始します。',
+        description: '一時ルートの最初の空ディレクトリがあればそれを再利用し、なければ dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成して、そこで新しいセッションを開始します。',
         action: '一時ディレクトリの新規セッション',
         error: '一時セッションを作成できませんでした。',
         dismiss: '閉じる',
@@ -128,7 +129,7 @@ window.__ModuleLoader__.load({
       },
       es: {
         panel: 'Nueva sesión en directorio temporal',
-        description: 'Crea un directorio con marca de tiempo (dsh-<YYYY-MM-DD-HH-mm-ss>) bajo la raíz temporal e inicia una nueva sesión allí.',
+        description: 'Reutiliza el primer directorio vacío bajo la raíz temporal si existe; en caso contrario, crea un directorio con marca de tiempo (dsh-<YYYY-MM-DD-HH-mm-ss>) e inicia una nueva sesión allí.',
         action: 'Nueva sesión en directorio temporal',
         error: 'No se pudo crear la sesión temporal.',
         dismiss: 'Cerrar',
@@ -162,7 +163,7 @@ window.__ModuleLoader__.load({
       },
       fr: {
         panel: 'Nouvelle session dans un répertoire temporaire',
-        description: 'Crée un répertoire horodaté (dsh-<YYYY-MM-DD-HH-mm-ss>) sous la racine temporaire et y démarre une nouvelle session.',
+        description: 'Réutilise le premier répertoire vide sous la racine temporaire s’il en existe un ; sinon, crée un répertoire horodaté (dsh-<YYYY-MM-DD-HH-mm-ss>) et y démarre une nouvelle session.',
         action: 'Nouvelle session dans un répertoire temporaire',
         error: 'Échec de la création de la session temporaire.',
         dismiss: 'Fermer',
@@ -196,7 +197,7 @@ window.__ModuleLoader__.load({
       },
       de: {
         panel: 'Neue Sitzung im temporären Verzeichnis',
-        description: 'Erstellt ein zeitgestempeltes Verzeichnis (dsh-<YYYY-MM-DD-HH-mm-ss>) unter dem temporären Stammverzeichnis und startet dort eine neue Sitzung.',
+        description: 'Verwendet das erste leere Verzeichnis unter dem temporären Stammverzeichnis, falls eines vorhanden ist; andernfalls erstellt es ein zeitgestempeltes Verzeichnis (dsh-<YYYY-MM-DD-HH-mm-ss>) und startet dort eine neue Sitzung.',
         action: 'Neue Sitzung im temporären Verzeichnis',
         error: 'Die temporäre Sitzung konnte nicht erstellt werden.',
         dismiss: 'Schließen',
@@ -230,7 +231,7 @@ window.__ModuleLoader__.load({
       },
       pt: {
         panel: 'Nova sessão em diretório temporário',
-        description: 'Cria um diretório com carimbo de data (dsh-<YYYY-MM-DD-HH-mm-ss>) sob a raiz temporária e inicia uma nova sessão nele.',
+        description: 'Reutiliza o primeiro diretório vazio sob a raiz temporária quando houver um; caso contrário, cria um diretório com carimbo de data (dsh-<YYYY-MM-DD-HH-mm-ss>) e inicia uma nova sessão nele.',
         action: 'Nova sessão em diretório temporário',
         error: 'Falha ao criar a sessão temporária.',
         dismiss: 'Fechar',
@@ -264,7 +265,7 @@ window.__ModuleLoader__.load({
       },
       ru: {
         panel: 'Новая сессия во временном каталоге',
-        description: 'Создаёт каталог с меткой времени (dsh-<YYYY-MM-DD-HH-mm-ss>) во временном корне и открывает там новую сессию.',
+        description: 'Повторно использует первый пустой каталог во временном корне, если такой есть; в противном случае создаёт каталог с меткой времени (dsh-<YYYY-MM-DD-HH-mm-ss>) и открывает там новую сессию.',
         action: 'Новая сессия во временном каталоге',
         error: 'Не удалось создать временную сессию.',
         dismiss: 'Закрыть',
@@ -415,7 +416,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'uiWorkspace', 'workspaces', 'remote', 'remote.commands', 'contextMenus', 'sessions'],
+      inject: ['slots', 'locale', 'uiWorkspace', 'workspaces', 'remote', 'remote.commands', 'remote.workspaceFiles', 'contextMenus', 'sessions'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, STRINGS), 'tmp-session: dictionaries');
         const toast = createToastSource();
@@ -525,25 +526,108 @@ window.__ModuleLoader__.load({
           return current;
         }
 
-        async function runCreate() {
+        function workspaceFilesRemote() {
           try {
-            const { base } = await resolvedDirectory();
-            if (base === null) throw new Error('temporary directory is unknown');
-            const root = await ensureBaseDirectory(base);
-            const name = timestampName(new Date());
-            let path;
+            const remote = typeof ctx.get === 'function' ? ctx.get('remote.workspaceFiles') : undefined;
+            if (remote && typeof remote.list === 'function') return remote;
+          } catch { /* fall through to the ctx.remote face */ }
+          const face = ctx.remote && ctx.remote.workspaceFiles;
+          return face && typeof face.list === 'function' ? face : null;
+        }
+
+        async function findFirstEmptyChildDirectory(base) {
+          // The picker listing reports child directories in name order and
+          // never lists files, so it cannot tell an empty directory from
+          // one holding only files. workspaceFiles.list reports files too,
+          // but only inside a Session's workspace, so the scan registers
+          // the temporary root as a workspace and lists each child through
+          // that workspace's blank session. A registration this scan
+          // created (and its blank session) is removed again afterwards;
+          // a pre-existing workspace is left untouched. When the probe is
+          // unavailable, fall back to the picker listing (directories
+          // only). The scan stops at the first confirmed empty child in
+          // listing order.
+          const listing = await ctx.uiWorkspace.listDirectory(base);
+          if (listing.entries.length === 0) return null;
+
+          const remote = workspaceFilesRemote();
+          let probe = null;
+          if (remote) {
             try {
-              path = await ctx.uiWorkspace.createDirectory(root, name);
-            } catch (error) {
-              if (!isDirectoryExists(error)) throw error;
-              path = joinPath(root, name);
+              const knownIds = new Set(
+                ctx.workspaces.list.getSnapshot().items.map(item => item.workspaceId),
+              );
+              const baseWorkspace = await ctx.workspaces.create({ path: base });
+              const sessionId = await ctx.uiWorkspace.connectWorkspace(baseWorkspace.workspaceId);
+              probe = { remote, sessionId, cleanup: !knownIds.has(baseWorkspace.workspaceId), baseWorkspaceId: baseWorkspace.workspaceId };
+            } catch {
+              probe = null;
             }
-            const workspace = await ctx.workspaces.create({ path });
-            ctx.uiWorkspace.startSession(workspace.workspaceId);
-            return { ok: true, path };
-          } catch (error) {
-            console.error('[tmp-session] failed to create a temporary session:', error);
-            return { ok: false };
+          }
+
+          try {
+            for (const entry of listing.entries) {
+              if (probe) {
+                try {
+                  const result = await probe.remote.list(probe.sessionId, entry.path);
+                  if (result && result.ok && result.value.entries.length === 0 && !result.value.truncated) return entry.path;
+                  if (result && result.ok) continue;
+                } catch { /* fall through to the picker listing for this child */ }
+              }
+              try {
+                const child = await ctx.uiWorkspace.listDirectory(entry.path);
+                if (child.entries.length === 0) return entry.path;
+              } catch {
+                // Skip a child that cannot be listed; keep scanning in order.
+              }
+            }
+            return null;
+          } finally {
+            if (probe && probe.cleanup) {
+              try { await ctx.uiWorkspace.archiveSession(probe.sessionId); } catch { /* best effort */ }
+              try { await ctx.workspaces.delete(probe.baseWorkspaceId); } catch { /* best effort */ }
+            }
+          }
+        }
+
+        let pendingCreate = null;
+
+        async function runCreate() {
+          // Two rapid invocations must not both pick the same empty
+          // directory before either session exists; share one attempt.
+          if (pendingCreate) return pendingCreate;
+          pendingCreate = (async () => {
+            try {
+              const { base } = await resolvedDirectory();
+              if (base === null) throw new Error('temporary directory is unknown');
+              const root = await ensureBaseDirectory(base);
+              let path = null;
+              try {
+                path = await findFirstEmptyChildDirectory(root);
+              } catch {
+                // No confirmed empty directory; fall through to creating one.
+              }
+              if (!path) {
+                const name = timestampName(new Date());
+                try {
+                  path = await ctx.uiWorkspace.createDirectory(root, name);
+                } catch (error) {
+                  if (!isDirectoryExists(error)) throw error;
+                  path = joinPath(root, name);
+                }
+              }
+              const workspace = await ctx.workspaces.create({ path });
+              ctx.uiWorkspace.startSession(workspace.workspaceId);
+              return { ok: true, path };
+            } catch (error) {
+              console.error('[tmp-session] failed to create a temporary session:', error);
+              return { ok: false };
+            }
+          })();
+          try {
+            return await pendingCreate;
+          } finally {
+            pendingCreate = null;
           }
         }
 

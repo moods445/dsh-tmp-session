@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Sessions dans un répertoire temporaire",
-    "description": "Ajoute une action dans la barre latérale gauche qui crée un répertoire horodaté sous la racine temporaire configurable (par défaut ~/.dsh-tmp-session/) et y démarre une nouvelle session. Le répertoire est nommé dsh-<YYYY-MM-DD-HH-mm-ss>. Le nom de l'espace de travail suit ensuite le titre de la session ; /migrate-temp-dir prévisualise le déplacement."
+    "description": "Ajoute une action dans la barre latérale gauche qui réutilise le premier répertoire vide sous la racine temporaire configurable (par défaut ~/.dsh-tmp-session/) s’il en existe un, ou crée un répertoire horodaté et y démarre une nouvelle session. Le répertoire est nommé dsh-<YYYY-MM-DD-HH-mm-ss>. Le nom de l'espace de travail suit ensuite le titre de la session ; /migrate-temp-dir prévisualise le déplacement."
   }
 }
