@@ -12,16 +12,43 @@ session there.
 
 Sessions live under the configured temporary root (default
 `~/.dsh-tmp-session/`). The first run creates that root when it does not exist,
-adding any missing parent segments one directory at a time. Every run first
-scans the child directories of the root in listing (name) order and starts the
-new session directly in the first empty one. "Empty" means no entries at all —
-files included: the directory-picker listing reports child *directories* only,
-so the scan registers the temporary root as a workspace, lists each child
-through `workspaceFiles.list` (which reports files too), and removes that
-temporary registration again afterwards. When no child directory is empty, it
-falls back to creating a child directory named `dsh-<YYYY-MM-DD-HH-mm-ss>`
-(local time) and starting the session there. Repeating the action inside the
-same second reuses the directory that already exists.
+adding any missing parent segments one directory at a time. A hidden registry
+file, `.dsh-empty-dirs.json`, directly under the root records child names
+already known to be empty plus a watermark name (the newest child already
+checked through; the registry may list several empty children. Every run
+first verifies the recorded children (at most eight listings at once): if one
+really is empty, the new session starts directly there — the first to return
+empty wins, any other empty ones stay recorded, and recorded children found
+non-empty are dropped from the registry. Finding an empty directory is the
+fast path throughout: the root listing, the registry load and the probe
+setup run concurrently, and a run returns as soon as the first empty check
+returns, without waiting for slower in-flight checks, the registry save or
+the probe cleanup — those finish in the background. If none of the recorded
+children is
+really empty, the run does not wait: it creates a fresh timestamped directory
+(below) while the eligible children that were not recorded keep being checked
+in the background, recording any empties found and advancing the watermark to
+the newest checked name when that scan finishes. With nothing recorded, the
+run instead checks the first eight eligible direct children concurrently and
+starts the new session in whichever empty one returns first; any empty child
+will do, it need not be the first in listing order, and the other empties
+found in that wave are recorded for later runs. If that wave finds nothing,
+it likewise creates a fresh directory without waiting, with the remaining
+eligible children checked in the background. Children at or below the
+watermark are skipped throughout. It never descends below
+those children. "Empty" means no entries at all — files included: the
+directory-picker listing reports child *directories* only, so the scan
+registers the temporary root as a workspace, lists each child through
+`workspaceFiles.list` (which reports files too), and removes that temporary
+registration again afterwards (by the background scan when it owns the
+probe). When no child directory is empty, it falls back to creating a child
+directory named `dsh-<YYYY-MM-DD-HH-mm-ss>` (local time) and starting the
+session there. Repeating the action inside the same second reuses the
+directory that already exists. The registry is written by the host half
+(`host.call('tmp-session/empty-registry', …)`, with the `/tmp-session-registry`
+command as fallback), intersected with the root's real child directories, and
+updated atomically; if it cannot be read or written, the run simply scans as
+before.
 
 Once the model-generated session title exists, the temporary workspace's
 display name follows it once. A fallback title is only an excerpt of the first
@@ -113,6 +140,11 @@ it for every session in the profile. Host changes need a reload: restart
   unavailable, the scan falls back to the directory-picker listing, where
   "empty" again means "no child directories" and a directory holding only
   files looks empty.
+- A directory recorded in `.dsh-empty-dirs.json` is verified before reuse
+  and dropped from the registry if it is no longer empty; children at or
+  below its watermark are not scanned again.
+  Delete that file under the temporary root to reset both (the next run then
+  rescans every child).
 - Temporary directories are not deleted automatically; remove them when they
   are no longer needed.
 - The move rewrites DSH's on-disk session artifact and relies on the current

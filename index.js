@@ -7,6 +7,7 @@ import z from '@deepseek-ai/schemastery'
 import { isVolatile } from '@deepseek-ai/cosmokit'
 
 import { registerMigrationCommand } from './migrate.js'
+import { registerEmptyRegistry } from './registry.js'
 
 export const inject = ['sessionTitle', 'workspaceRegistry', 'commands', 'sessions', 'sessionPersistence', 'agents']
 
@@ -155,4 +156,5 @@ export function apply(ctx, config = {}) {
   }), 'tmp-session: automatic display title')
 
   registerMigrationCommand(ctx, { baseDirectory })
+  registerEmptyRegistry(ctx, { baseDirectory })
 }

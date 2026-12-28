@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Temporary directory sessions",
-    "description": "Adds a left-sidebar action that reuses the first empty directory under the configurable temporary root (default ~/.dsh-tmp-session/) when one exists, or creates a timestamped directory and starts a new session there. The directory is named dsh-<YYYY-MM-DD-HH-mm-ss>. The workspace display name then follows the model-generated session title (never a message excerpt), and the temporary workspace's own Auto rename menu item or /migrate-temp-dir moves the folder to that name."
+    "description": "Adds a left-sidebar action that reuses an empty directory under the configurable temporary root (default ~/.dsh-tmp-session/) when one exists, or creates a timestamped directory and starts a new session there. The directory is named dsh-<YYYY-MM-DD-HH-mm-ss>. The workspace display name then follows the model-generated session title (never a message excerpt), and the temporary workspace's own Auto rename menu item or /migrate-temp-dir moves the folder to that name."
   }
 }

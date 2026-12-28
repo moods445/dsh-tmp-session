@@ -2,8 +2,8 @@
  * Client half of the temporary-directory session bundle.
  *
  * Registers one left-sidebar launcher row that starts a new Session under the
- * configured temporary root (default ~/.dsh-tmp-session/): the first empty
- * child directory (in listing order) is reused directly when one exists;
+ * configured temporary root (default ~/.dsh-tmp-session/): any empty
+ * child directory is reused directly when one exists;
  * otherwise a fresh timestamped directory named dsh-<YYYY-MM-DD-HH-mm-ss> is
  * created. The row keeps its panel-list place; clicking it runs the creation
  * directly instead of opening a separate panel page.
@@ -27,7 +27,7 @@ window.__ModuleLoader__.load({
     const STRINGS = {
       en: {
         panel: 'New session in temp directory',
-        description: 'Reuses the first empty directory under the temporary root when one exists; otherwise creates a timestamped directory (dsh-<YYYY-MM-DD-HH-mm-ss>) and starts a new session there.',
+        description: 'Reuses an empty directory under the temporary root when one exists; otherwise creates a timestamped directory (dsh-<YYYY-MM-DD-HH-mm-ss>) and starts a new session there.',
         action: 'New session in temp directory',
         error: 'Failed to create the temporary session.',
         dismiss: 'Dismiss',
@@ -61,7 +61,7 @@ window.__ModuleLoader__.load({
       },
       zh: {
         panel: '临时目录的新会话',
-        description: '优先复用临时根目录下的第一个空目录；没有空目录时，在其中创建名为 dsh-<YYYY-MM-DD-HH-mm-ss> 的目录，并在其中开始一个新会话。',
+        description: '优先复用临时根目录下的一个空目录；没有空目录时，在其中创建名为 dsh-<YYYY-MM-DD-HH-mm-ss> 的目录，并在其中开始一个新会话。',
         action: '临时目录的新会话',
         error: '创建临时会话失败。',
         dismiss: '关闭',
@@ -95,7 +95,7 @@ window.__ModuleLoader__.load({
       },
       ja: {
         panel: '一時ディレクトリの新規セッション',
-        description: '一時ルートの最初の空ディレクトリがあればそれを再利用し、なければ dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成して、そこで新しいセッションを開始します。',
+        description: '一時ルートに空ディレクトリがあればそれを再利用し、なければ dsh-<YYYY-MM-DD-HH-mm-ss> という名前のディレクトリを作成して、そこで新しいセッションを開始します。',
         action: '一時ディレクトリの新規セッション',
         error: '一時セッションを作成できませんでした。',
         dismiss: '閉じる',
@@ -129,7 +129,7 @@ window.__ModuleLoader__.load({
       },
       es: {
         panel: 'Nueva sesión en directorio temporal',
-        description: 'Reutiliza el primer directorio vacío bajo la raíz temporal si existe; en caso contrario, crea un directorio con marca de tiempo (dsh-<YYYY-MM-DD-HH-mm-ss>) e inicia una nueva sesión allí.',
+        description: 'Reutiliza un directorio vacío bajo la raíz temporal si existe; en caso contrario, crea un directorio con marca de tiempo (dsh-<YYYY-MM-DD-HH-mm-ss>) e inicia una nueva sesión allí.',
         action: 'Nueva sesión en directorio temporal',
         error: 'No se pudo crear la sesión temporal.',
         dismiss: 'Cerrar',
@@ -163,7 +163,7 @@ window.__ModuleLoader__.load({
       },
       fr: {
         panel: 'Nouvelle session dans un répertoire temporaire',
-        description: 'Réutilise le premier répertoire vide sous la racine temporaire s’il en existe un ; sinon, crée un répertoire horodaté (dsh-<YYYY-MM-DD-HH-mm-ss>) et y démarre une nouvelle session.',
+        description: 'Réutilise un répertoire vide sous la racine temporaire s’il en existe un ; sinon, crée un répertoire horodaté (dsh-<YYYY-MM-DD-HH-mm-ss>) et y démarre une nouvelle session.',
         action: 'Nouvelle session dans un répertoire temporaire',
         error: 'Échec de la création de la session temporaire.',
         dismiss: 'Fermer',
@@ -197,7 +197,7 @@ window.__ModuleLoader__.load({
       },
       de: {
         panel: 'Neue Sitzung im temporären Verzeichnis',
-        description: 'Verwendet das erste leere Verzeichnis unter dem temporären Stammverzeichnis, falls eines vorhanden ist; andernfalls erstellt es ein zeitgestempeltes Verzeichnis (dsh-<YYYY-MM-DD-HH-mm-ss>) und startet dort eine neue Sitzung.',
+        description: 'Verwendet ein leeres Verzeichnis unter dem temporären Stammverzeichnis, falls eines vorhanden ist; andernfalls erstellt es ein zeitgestempeltes Verzeichnis (dsh-<YYYY-MM-DD-HH-mm-ss>) und startet dort eine neue Sitzung.',
         action: 'Neue Sitzung im temporären Verzeichnis',
         error: 'Die temporäre Sitzung konnte nicht erstellt werden.',
         dismiss: 'Schließen',
@@ -231,7 +231,7 @@ window.__ModuleLoader__.load({
       },
       pt: {
         panel: 'Nova sessão em diretório temporário',
-        description: 'Reutiliza o primeiro diretório vazio sob a raiz temporária quando houver um; caso contrário, cria um diretório com carimbo de data (dsh-<YYYY-MM-DD-HH-mm-ss>) e inicia uma nova sessão nele.',
+        description: 'Reutiliza um diretório vazio sob a raiz temporária quando houver um; caso contrário, cria um diretório com carimbo de data (dsh-<YYYY-MM-DD-HH-mm-ss>) e inicia uma nova sessão nele.',
         action: 'Nova sessão em diretório temporário',
         error: 'Falha ao criar a sessão temporária.',
         dismiss: 'Fechar',
@@ -265,7 +265,7 @@ window.__ModuleLoader__.load({
       },
       ru: {
         panel: 'Новая сессия во временном каталоге',
-        description: 'Повторно использует первый пустой каталог во временном корне, если такой есть; в противном случае создаёт каталог с меткой времени (dsh-<YYYY-MM-DD-HH-mm-ss>) и открывает там новую сессию.',
+        description: 'Повторно использует пустой каталог во временном корне, если такой есть; в противном случае создаёт каталог с меткой времени (dsh-<YYYY-MM-DD-HH-mm-ss>) и открывает там новую сессию.',
         action: 'Новая сессия во временном каталоге',
         error: 'Не удалось создать временную сессию.',
         dismiss: 'Закрыть',
@@ -535,7 +535,126 @@ window.__ModuleLoader__.load({
           return face && typeof face.list === 'function' ? face : null;
         }
 
-        async function findFirstEmptyChildDirectory(base) {
+        // Hidden registry (<root>/.dsh-empty-dirs.json, kept in the root so
+        // recording a directory never makes that directory itself non-empty):
+        // `empty` lists child names recorded empty (verified again before
+        // reuse), `watermark` is the newest child name already checked
+        // through. The client half cannot write files, so both go through
+        // the host half: host.call when available, else the
+        // /tmp-session-registry command through a carrier session.
+        const emptyRegistryState = { loaded: false, empty: [], watermark: '' };
+        let backgroundEmptyScan = null;
+
+        function childNameOf(entryPath) {
+          const parts = String(entryPath).split(/[\\/]/u).filter(part => part.length > 0);
+          return parts.length > 0 ? parts[parts.length - 1] : '';
+        }
+
+        function recordEmptyName(name) {
+          if (name && !emptyRegistryState.empty.includes(name)) emptyRegistryState.empty.push(name);
+          if (name) emptyRegistryState.loaded = true;
+        }
+
+        async function registryRequest(args, carrierSessionId) {
+          let hostError;
+          try {
+            if (typeof host !== 'undefined' && host && typeof host.call === 'function') {
+              return await host.call('tmp-session/empty-registry', args);
+            }
+          } catch (error) { hostError = error; }
+          if (carrierSessionId) {
+            const result = await ctx.remote.commands.execute(
+              carrierSessionId,
+              `/tmp-session-registry ${encodeURIComponent(JSON.stringify(args))}`,
+              [],
+            );
+            if (!result?.ok) throw new Error(result?.error?.message ?? 'empty registry command failed');
+            return JSON.parse(result.value?.result?.text ?? '{}');
+          }
+          throw hostError ?? new Error('empty registry unavailable');
+        }
+
+        async function loadEmptyRegistry(carrierSessionId) {
+          if (emptyRegistryState.loaded) return;
+          try {
+            const state = await registryRequest({ op: 'read' }, carrierSessionId);
+            emptyRegistryState.empty = Array.isArray(state?.empty)
+              ? state.empty.filter(name => typeof name === 'string')
+              : [];
+            emptyRegistryState.watermark = typeof state?.watermark === 'string' ? state.watermark : '';
+            emptyRegistryState.loaded = true;
+          } catch { /* registry unavailable: scan without it and retry next run */ }
+        }
+
+        async function saveEmptyRegistry(carrierSessionId) {
+          if (!emptyRegistryState.loaded) return;
+          try {
+            await registryRequest(
+              { op: 'write', empty: [...emptyRegistryState.empty], watermark: emptyRegistryState.watermark },
+              carrierSessionId,
+            );
+          } catch { /* best effort: the in-memory state still applies this run */ }
+        }
+
+        async function cleanupProbe(probe) {
+          if (!probe || !probe.cleanup) return;
+          try { await ctx.uiWorkspace.archiveSession(probe.sessionId); } catch { /* best effort */ }
+          try { await ctx.workspaces.delete(probe.baseWorkspaceId); } catch { /* best effort */ }
+        }
+
+        // Continue checking the remaining eligible children after the
+        // caller has already moved on: empties found along the way are
+        // recorded, and when the scan finishes the watermark advances to
+        // the newest checked name so older children are not rescanned.
+        function startBackgroundEmptyScan(probe, entries, alreadyChecked) {
+          if (backgroundEmptyScan) {
+            void cleanupProbe(probe);
+            return;
+          }
+          async function checkChild(entry) {
+            if (probe) {
+              try {
+                const result = await probe.remote.list(probe.sessionId, entry.path);
+                if (result && result.ok) return result.value.entries.length === 0 && !result.value.truncated;
+              } catch { /* fall through to the picker listing for this child */ }
+            }
+            try {
+              const child = await ctx.uiWorkspace.listDirectory(entry.path);
+              return child.entries.length === 0;
+            } catch {
+              return false;
+            }
+          }
+          backgroundEmptyScan = (async () => {
+            try {
+              const checkedNames = alreadyChecked.map(entry => childNameOf(entry.path));
+              let nextIndex = 0;
+              const workers = Array.from(
+                { length: Math.min(8, entries.length) },
+                async () => {
+                  while (nextIndex < entries.length) {
+                    const entry = entries[nextIndex++];
+                    if (await checkChild(entry)) recordEmptyName(childNameOf(entry.path));
+                    else checkedNames.push(childNameOf(entry.path));
+                  }
+                },
+              );
+              await Promise.all(workers);
+              const newestChecked = checkedNames
+                .filter(name => name > emptyRegistryState.watermark)
+                .sort()
+                .pop();
+              if (newestChecked) emptyRegistryState.watermark = newestChecked;
+              await saveEmptyRegistry(probe?.sessionId);
+            } catch { /* the background scan is best effort */ }
+            finally {
+              await cleanupProbe(probe);
+              backgroundEmptyScan = null;
+            }
+          })();
+        }
+
+        async function findEmptyChildDirectory(base) {
           // The picker listing reports child directories in name order and
           // never lists files, so it cannot tell an empty directory from
           // one holding only files. workspaceFiles.list reports files too,
@@ -545,42 +664,185 @@ window.__ModuleLoader__.load({
           // created (and its blank session) is removed again afterwards;
           // a pre-existing workspace is left untouched. When the probe is
           // unavailable, fall back to the picker listing (directories
-          // only). The scan stops at the first confirmed empty child in
-          // listing order.
-          const listing = await ctx.uiWorkspace.listDirectory(base);
-          if (listing.entries.length === 0) return null;
-
-          const remote = workspaceFilesRemote();
-          let probe = null;
-          if (remote) {
+          // only). Only the direct children of the root are candidates:
+          // listing a child only tests whether it is empty, it never
+          // recurses below it. Children at or below the registry watermark
+          // have already been checked through and are skipped. A child
+          // recorded empty is verified first: if it really is empty it is
+          // reused directly, and if none of the recorded children is
+          // really empty this returns null at once (the caller creates a
+          // fresh directory) while the background scan continues. With no
+          // recorded child, the first eight eligible children are checked
+          // concurrently instead, with the same background fallback.
+          // Listing the root, loading the registry and setting up the
+          // probe are independent, so start all three at once: finding an
+          // empty directory must not pay their round trips one after
+          // another. The probe is only cleaned up (in the background when
+          // it turns out not to be needed) once it is ready.
+          const probePromise = (async () => {
+            const remote = workspaceFilesRemote();
+            if (!remote) return null;
             try {
               const knownIds = new Set(
                 ctx.workspaces.list.getSnapshot().items.map(item => item.workspaceId),
               );
               const baseWorkspace = await ctx.workspaces.create({ path: base });
               const sessionId = await ctx.uiWorkspace.connectWorkspace(baseWorkspace.workspaceId);
-              probe = { remote, sessionId, cleanup: !knownIds.has(baseWorkspace.workspaceId), baseWorkspaceId: baseWorkspace.workspaceId };
+              return { remote, sessionId, cleanup: !knownIds.has(baseWorkspace.workspaceId), baseWorkspaceId: baseWorkspace.workspaceId };
             } catch {
-              probe = null;
+              return null;
             }
+          })();
+          const [listing] = await Promise.all([
+            ctx.uiWorkspace.listDirectory(base),
+            loadEmptyRegistry(currentSessionId()),
+          ]);
+          if (listing.entries.length === 0) {
+            void probePromise.then(readyProbe => cleanupProbe(readyProbe));
+            return null;
           }
 
+          const entriesByName = new Map(
+            listing.entries.map(entry => [childNameOf(entry.path), entry]),
+          );
+          const recordedEntries = emptyRegistryState.empty
+            .map(name => entriesByName.get(name))
+            .filter(entry => entry !== undefined);
+          const eligible = listing.entries.filter(
+            entry => childNameOf(entry.path) > emptyRegistryState.watermark,
+          );
+          if (recordedEntries.length === 0 && eligible.length === 0) {
+            void probePromise.then(readyProbe => cleanupProbe(readyProbe));
+            return null;
+          }
+          let probe = await probePromise;
+
           try {
-            for (const entry of listing.entries) {
+            async function checkChild(entry) {
               if (probe) {
                 try {
                   const result = await probe.remote.list(probe.sessionId, entry.path);
-                  if (result && result.ok && result.value.entries.length === 0 && !result.value.truncated) return entry.path;
-                  if (result && result.ok) continue;
+                  if (result && result.ok) return result.value.entries.length === 0 && !result.value.truncated;
                 } catch { /* fall through to the picker listing for this child */ }
               }
               try {
                 const child = await ctx.uiWorkspace.listDirectory(entry.path);
-                if (child.entries.length === 0) return entry.path;
+                return child.entries.length === 0;
               } catch {
-                // Skip a child that cannot be listed; keep scanning in order.
+                // A child that cannot be listed counts as not empty.
+                return false;
               }
             }
+            // Check entries with at most eight listings in flight, stopping
+            // once an empty one is found. `firstFound` resolves the moment
+            // the first empty check returns — slow in-flight checks must
+            // not delay answering with it — while `settled` resolves when
+            // every started check has finished, for the bookkeeping that
+            // records extra empties and drops falsified ones afterwards.
+            // `empties` is in completion order; `verdicts` records every
+            // check that actually ran.
+            function checkUntilFirstEmpty(entries) {
+              const empties = [];
+              const verdicts = new Map();
+              let nextIndex = 0;
+              let found = false;
+              let resolveFirst;
+              const firstFound = new Promise(resolve => { resolveFirst = resolve; });
+              const settled = Promise.all(Array.from(
+                { length: Math.min(8, entries.length) },
+                async () => {
+                  while (!found && nextIndex < entries.length) {
+                    const entry = entries[nextIndex++];
+                    const empty = await checkChild(entry);
+                    verdicts.set(entry.path, empty);
+                    if (empty) {
+                      empties.push(entry);
+                      if (!found) resolveFirst(entry);
+                      found = true;
+                    }
+                  }
+                },
+              )).then(() => {
+                if (!found) resolveFirst(null);
+                return { empties, verdicts };
+              });
+              return { firstFound, settled, empties, verdicts };
+            }
+
+            // Recorded empties first: verify them for real. A recorded
+            // child that is really empty is reused directly; recorded
+            // children found non-empty are dropped from the registry,
+            // unchecked or extra-empty ones stay recorded. If none is
+            // really empty, return at once (the caller creates a fresh
+            // directory) and let the background scan cover the eligible
+            // children that were not recorded.
+            if (recordedEntries.length > 0) {
+              const check = checkUntilFirstEmpty(recordedEntries);
+              const chosen = await check.firstFound;
+              if (chosen) {
+                const chosenName = childNameOf(chosen.path);
+                const recordedNames = new Set(recordedEntries.map(entry => childNameOf(entry.path)));
+                // Drop the winner (and anything already known falsified)
+                // from the in-memory registry right away; the settled
+                // bookkeeping below refinishes the job in the background.
+                // Names a still-running background scan recorded in the
+                // meantime are not recordedEntries, so they survive.
+                emptyRegistryState.empty = emptyRegistryState.empty.filter(
+                  name => !recordedNames.has(name)
+                    || (check.verdicts.get(entriesByName.get(name)?.path) !== false && name !== chosenName),
+                );
+                const handedOffProbe = probe;
+                probe = null;
+                void (async () => {
+                  const { verdicts } = await check.settled;
+                  emptyRegistryState.empty = emptyRegistryState.empty.filter(
+                    name => !recordedNames.has(name)
+                      || (verdicts.get(entriesByName.get(name)?.path) !== false && name !== chosenName),
+                  );
+                  await saveEmptyRegistry(handedOffProbe?.sessionId ?? currentSessionId());
+                  await cleanupProbe(handedOffProbe);
+                })();
+                return chosen.path;
+              }
+              const { verdicts } = await check.settled;
+              emptyRegistryState.empty = emptyRegistryState.empty.filter(
+                name => entriesByName.has(name) && !recordedEntries.some(entry => childNameOf(entry.path) === name),
+              );
+              const recordedPaths = new Set(recordedEntries.map(entry => entry.path));
+              const falsified = recordedEntries.filter(entry => verdicts.get(entry.path) === false);
+              startBackgroundEmptyScan(
+                probe,
+                eligible.filter(entry => !recordedPaths.has(entry.path)),
+                falsified,
+              );
+              probe = null;
+              return null;
+            }
+
+            // First wave: check up to eight eligible children concurrently;
+            // any other empties in the wave are recorded.
+            const wave = eligible.slice(0, 8);
+            const waveCheck = checkUntilFirstEmpty(wave);
+            const firstWaveEmpty = await waveCheck.firstFound;
+            if (firstWaveEmpty) {
+              const handedOffProbe = probe;
+              probe = null;
+              void (async () => {
+                const { empties } = await waveCheck.settled;
+                for (const entry of empties) {
+                  if (entry !== firstWaveEmpty) recordEmptyName(childNameOf(entry.path));
+                }
+                await saveEmptyRegistry(handedOffProbe?.sessionId ?? currentSessionId());
+                await cleanupProbe(handedOffProbe);
+              })();
+              return firstWaveEmpty.path;
+            }
+            // Nothing empty in the first wave: hand the probe to the
+            // background scan of the remaining children and return at
+            // once so the caller can create a fresh directory; the probe
+            // is cleaned up by the background scan, not by finally.
+            startBackgroundEmptyScan(probe, eligible.slice(8), wave);
+            probe = null;
             return null;
           } finally {
             if (probe && probe.cleanup) {
@@ -603,7 +865,7 @@ window.__ModuleLoader__.load({
               const root = await ensureBaseDirectory(base);
               let path = null;
               try {
-                path = await findFirstEmptyChildDirectory(root);
+                path = await findEmptyChildDirectory(root);
               } catch {
                 // No confirmed empty directory; fall through to creating one.
               }

@@ -3,7 +3,7 @@
   "version": "1.3.0",
   "private": true,
   "type": "module",
-  "description": "Add a left-sidebar action that starts a new session in the first empty temporary directory, falling back to a new timestamped one.",
+  "description": "Add a left-sidebar action that starts a new session in an empty temporary directory, falling back to a new timestamped one.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -13,6 +13,7 @@
   "files": [
     "index.js",
     "migrate.js",
+    "registry.js",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",

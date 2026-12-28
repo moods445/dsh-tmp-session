@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Sitzungen in temporären Verzeichnissen",
-    "description": "Fügt eine Aktion in der linken Seitenleiste hinzu, die das erste leere Verzeichnis unter dem konfigurierbaren temporären Stammverzeichnis (Standard ~/.dsh-tmp-session/) wiederverwendet, falls eines vorhanden ist, andernfalls ein zeitgestempeltes Verzeichnis erstellt und dort eine neue Sitzung startet. Das Verzeichnis heißt dsh-<YYYY-MM-DD-HH-mm-ss>. Der Arbeitsbereichsname folgt dann dem Sitzungstitel; /migrate-temp-dir zeigt eine Vorschau des Verschiebens."
+    "description": "Fügt eine Aktion in der linken Seitenleiste hinzu, die ein leeres Verzeichnis unter dem konfigurierbaren temporären Stammverzeichnis (Standard ~/.dsh-tmp-session/) wiederverwendet, falls eines vorhanden ist, andernfalls ein zeitgestempeltes Verzeichnis erstellt und dort eine neue Sitzung startet. Das Verzeichnis heißt dsh-<YYYY-MM-DD-HH-mm-ss>. Der Arbeitsbereichsname folgt dann dem Sitzungstitel; /migrate-temp-dir zeigt eine Vorschau des Verschiebens."
   }
 }
